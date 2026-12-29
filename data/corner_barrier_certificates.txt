@@ -1,0 +1,2 @@
+lower 1.475 initial cells 196608 unresolved by level [811, 21, 0] first unresolved [] last errors (billionths) 166341 249599
+upper 1.548 initial cells 196608 unresolved by level [10, 0] first unresolved [] last errors (billionths) 327383 503266

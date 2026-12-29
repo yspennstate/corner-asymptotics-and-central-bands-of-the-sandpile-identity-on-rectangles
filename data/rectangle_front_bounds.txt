@@ -1,0 +1,2 @@
+lower: candidate, moment lower (millionths), positive integral upper (millionths) = 147/250 130667 130374
+upper: slice, step, scaled upper bound, scale, iterations, bins = 2 2/25 699511799847 1000000000000 32 512

@@ -1,0 +1,1141 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Gb}{\overline{\Gamma}}
+\newcommand{\Gi}{\operatorname{int}\Gamma}
+\newcommand{\dG}{\partial\Gamma}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\cV}{\mathcal V}
+
+\title[The sandpile identity on rectangles]{Corner asymptotics and central bands of the sandpile identity on rectangles}
+
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+
+\subjclass[2020]{82C20, 35J60, 05C57}
+\keywords{abelian sandpile, sandpile group, identity element, Apollonian circle packing, scaling limit}
+
+\emergencystretch=2em
+\raggedbottom
+
+\pagestyle{plain}
+
+\makeatletter
+\def\@settitle{\begin{center}\baselineskip18\p@\relax\bfseries\Large\@title\end{center}}
+\def\section{\@startsection{section}{1}\z@{.9\linespacing\@plus\linespacing}{.6\linespacing}{\normalfont\large\bfseries\centering}}
+\makeatother
+\begin{document}
+
+\begin{abstract}
+Let $u_L$ be the integer potential of the identity element of the sandpile group of the square grid $\{1,\dots,L-1\}^2$ with wired boundary: $u_L$ vanishes outside the grid and its Laplacian is the identity. We prove that $-u_L(i,j)/(ij\log(L/\max(i,j)))$ tends to a constant $\kappa$ when $L/\max(i,j)\to\infty$. Hence the corner site topples about $\kappa\log L$ times when two copies of the identity are stabilized. By hand, $4/\pi<\kappa\le(1+\sqrt5)/2$; two test functions, checked in integer arithmetic by computer, give $1.475\le\kappa\le1.548$. On an $n\times m$ rectangle with $n/(m+1)\to\vartheta$, the widest run of columns with height $2$ at every site has $(\max(\vartheta-2\gamma,0)+o(1))\,m$ columns. Here $\arcosh(3)/\pi\le\gamma\le1/\sqrt2$ by hand, and $0.588<\gamma\le0.699512$ with computer assistance.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+In the sandpile model of Bak, Tang and Wiesenfeld~\cite{BTW87} grains of sand lie on the sites of a finite set $V\subset\Z^2$. A site with at least four grains may topple: it sends one grain to each of its four neighbours, and grains that leave $V$ disappear. A configuration is \emph{stable} if all its heights are in $\{0,1,2,3\}$. Dhar~\cite{Dha90} proved that the recurrent stable configurations, with addition followed by stabilization, form a finite abelian group, the \emph{sandpile group} of $V$ (with wired boundary). Creutz~\cite{Cre91} gave an algorithm for its identity element $e_V$. This is a single configuration on $V$, and it is far from simple; see Figure~\ref{fig:id}.
+
+Let $\Delta v(z)=\sum_{w\sim z}(v(w)-v(z))$, where $w\sim z$ means that $w$ and $z$ are nearest neighbours in $\Z^2$. There is a unique integer function $u_V$ on $\Z^2$ that vanishes outside $V$ and satisfies $\Delta u_V=e_V$ on $V$. We call it the \emph{potential} of the identity. The number of topplings at $z$ in the stabilization of $e_V+e_V$ is $-u_V(z)$. We study $u_V$ on squares near a corner, and $e_V$ on rectangles. Write
+\[
+ \Lam_L=\{1,\dots,L-1\}^2,\qquad e_L=e_{\Lam_L},\qquad u_L=u_{\Lam_L}\qquad(L\ge2),
+\]
+so that the coordinate lines $x=0$, $x=L$, $y=0$, $y=L$ just outside the square carry the value $0$ of $u_L$.
+
+Dhar, Ruelle, Sen and Verma~\cite{DRSV95} computed identities on squares and observed a central square of constant height; Kaiser~\cite{Kai26} proved recently that for even sides it exists and occupies a positive proportion of the square. For odd sides, \cite{ShmOdd}~proved that the potential of the $(2c+1)\times(2c+1)$ square is obtained from that of the $2c\times2c$ square by duplicating its central row and column. That theorem relates two neighbouring sizes and does not tell how the potential grows near a corner. Le Borgne and Rossin~\cite{LBR00,LBR02} studied rectangles. Theorem~5 of~\cite{LBR00} states that the identity on a $p\times q$ rectangle with $q\ge\frac{2+3\sqrt2}2\,p$ consists of two end parts of size $\frac{2+3\sqrt2}4\,p\times p$, which are mirror images of each other, and a central band in which every height is $2$, bordered by two columns in which every height is $3$. The scaling limit of the identity on the square is posed as a problem by Levine and Peres~\cite[Section~9, item~(3)]{LP17}. It is not known explicitly; Sportiello~\cite{Spo15} announced a description of it. On other domains and graphs more is known. Caracciolo, Paoletti and Sportiello~\cite{CPS08} described the identity on squares of the directed pseudo-Manhattan lattice, Melchionna~\cite{Mel22} showed that one periodic pattern fills almost the whole area for certain ellipses, and Kaiser and Sava-Huss~\cite{KSH23} found the scaling limit on the Sierpi\'nski gasket, which is constant.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{identity.png}
+\caption{The identity on the $120\times63$ rectangle and on the $63\times63$ square. The heights $0,1,3,2$ are drawn from dark to light. In the rectangle the column number $44$, counted from either short side, has height $3$ at every site, and the $32$ columns between these two have height $2$ at every site.}
+\label{fig:id}
+\end{figure}
+
+\subsection{Results near a corner}
+All logarithms are natural.
+
+\begin{theorem}\label{thm:corner}
+There is a constant $\kappa\in(0,\infty)$ with the following properties.
+\begin{enumerate}
+\item[(a)] For every $\eps>0$ there is $A$ such that for all $L\ge2$ and $1\le i,j\le L-1$ with $R=\max(i,j)\le L/A$,
+\[
+ \Big|\frac{-u_L(i,j)}{ij\,\log(L/R)}-\kappa\Big|\le\eps .
+\]
+\item[(b)] Let $T_n$ be the number of topplings at the site $(1,1)$ when two copies of the identity on the $n\times n$ square are stabilized. Then $T_1=0$ and $T_{n+1}-T_n\in\{0,1\}$ for all $n\ge1$, and $T_n/\log n\to\kappa$. If $n_k$ is the first $n$ with $T_n=k$, then $n_k^{1/k}\to e^{1/\kappa}$ as $k\to\infty$.
+\item[(c)] Let $V\subset\Z^2$ be finite with $\Lam_L\subset V\subset\{(x,y):x\ge1,\ 1\le y\le L-1\}$. Then $u_L(x,y)-xy\le u_V(x,y)\le u_L(x,y)$ on $\Lam_L$. In particular \textup{(a)} holds with $u_V$ in place of $u_L$, with the same constant $\kappa$, for every rectangle whose shorter exterior side is $L$, and the corner count of such a rectangle differs from $T_{L-1}$ by at most one.
+\end{enumerate}
+\end{theorem}
+
+In words, near a corner $-u_L$ is a slowly growing multiple of $xy$: on average one more copy of $xy$ is added each time the distance to the corner is divided by $e^{1/\kappa}$.
+
+\begin{theorem}\label{thm:kappa}
+The constant $\kappa$ satisfies
+\[
+ \frac4\pi<\kappa\le\frac{1+\sqrt5}2\quad\text{(proved by hand)},\qquad 1.475\le\kappa\le1.548\quad\text{(computer-assisted)} .
+\]
+\end{theorem}
+
+The second pair of bounds rests on two explicit functions given by finite tables of rational coefficients. A program verifies finitely many inequalities for them in exact integer arithmetic with outward rounding (Section~\ref{ss:cert}). They give $1.907<e^{1/\kappa}<1.971$.
+
+\begin{corollary}[computer-assisted]\label{cor:dyadic}
+As $j\to\infty$, $T_{2^j-1}/j\to\kappa\log2>1.02$.
+\end{corollary}
+
+For $1\le j\le6$ one has $T_{2^j-1}=j-1$ (direct computation), so the first values suggest the slope $1$, which is not the true one.
+
+Write $[z]$ for a lattice point nearest to $z\in\R^2$. The rescaled potentials $L^{-2}u_L([L\,\cdot\,])$ converge uniformly on $[0,1]^2$ to a function $U$ that vanishes on the boundary, and the heights $e_L([L\,\cdot\,])$ converge weakly-$*$ to $f=\Delta U$ (Proposition~\ref{prop:limit}). Theorem~\ref{thm:corner} has a continuous counterpart,
+\begin{equation}\label{eq:Ucorner}
+ U(x,y)=\kappa\,xy\log\max(x,y)+O(xy),\qquad 0<x,y\le1,
+\end{equation}
+and $\kappa$ is also a statistic of the heights.
+
+\begin{theorem}\label{thm:heights}
+\begin{enumerate}
+\item[(a)] For every $0<r_0<1$, in polar coordinates about the corner,
+\[
+ \lim_{r\downarrow0}\frac1{\log(r_0/r)}\int_r^{r_0}\!\!\int_0^{\pi/2}f(s,\theta)\sin2\theta\,d\theta\,\frac{ds}s=\frac{\pi\kappa}2 .
+\]
+\item[(b)] There are $\delta>0$ and $R_0$ such that for all $L>R\ge R_0$ the mean of $e_L$ over $\{1,\dots,R\}^2$ lies in $[2+\delta,3-\delta]$.
+\item[(c)] There are an integer $N\ge2$, $\eps>0$ and $R_0$ such that for all $L>R\ge R_0$ the following holds. Divide $(0,1]^2$ into $N^2$ half-open squares $Q$ of side $1/N$. Then the largest and the smallest of the means of $e_L$ over the sets $\{z:z/R\in Q\}$ differ by at least $\eps$.
+\end{enumerate}
+\end{theorem}
+
+Since $\int_0^{\pi/2}\sin2\theta\,d\theta=1$, the number $\pi\kappa/2$ in (a) is a weighted mean height on logarithmic scales. By Theorem~\ref{thm:kappa} it lies between $2.316$ and $2.432$. It is a different average from the mean height of the whole square, for which we have the following bounds.
+
+\begin{theorem}\label{thm:mean}
+Let $\varphi=(1+\sqrt5)/2$. The mean height of $e_L$ converges, as $L\to\infty$, to a number $\overline m$ with
+\[
+ 2+\tfrac1{400}<\overline m\le1+\varphi\log\varphi+\tfrac\varphi2<2.589 .
+\]
+\end{theorem}
+
+The two intervals overlap, so the bounds do not decide whether $\overline m$ and $\pi\kappa/2$ are different numbers.
+
+The corner law suggests a profile that repeats itself on the scales $e^{j/\kappa}$. Such a profile exists. We call a continuous function with a locally bounded distributional Laplacian a \emph{sandpile solution} if its Hessian, which then exists almost everywhere, lies almost everywhere in $\dG$, the boundary of the set $\Gamma$ of Hessians that the sandpile admits; the precise definitions are in Section~\ref{ss:Gamma}.
+
+\begin{theorem}\label{thm:periodic}
+Let $\lambda=e^{1/\kappa}$. There is a continuous function $\cV$ on $[0,\infty)^2$ that vanishes on the two axes, is a sandpile solution in $(0,\infty)^2$, and satisfies
+\begin{equation}\label{eq:dilate}
+ \cV(\lambda x,\lambda y)=\lambda^2\big(\cV(x,y)+xy\big),\qquad x,y\ge0 .
+\end{equation}
+Its height density $\Delta\cV$ is invariant under $z\mapsto\lambda z$, and
+$\int_r^{\lambda r}\int_0^{\pi/2}\Delta\cV(s,\theta)\sin2\theta\,d\theta\,\frac{ds}s=\frac\pi2$ for every $r>0$. Conversely, suppose that $b>1$ and that a function with the first two properties, bounded by a multiple of $xy$ on $\{\max(x,y)=1\}$, satisfies \eqref{eq:dilate} with $b$ in place of $\lambda$. Then $b=\lambda$.
+\end{theorem}
+
+\subsection{Results on rectangles}
+Consider the rectangle with $n$ columns and $m$ rows, $V=\{1,\dots,n\}\times\{1,\dots,m\}$. Let $B(n,m)$ be the largest number of consecutive columns in which every site of the identity has height $2$, and $0$ if there is no such column.
+
+\begin{theorem}\label{thm:front}
+There is a constant $\gamma$ such that, whenever $m\to\infty$ and $n/(m+1)\to\vartheta\in(0,\infty)$,
+\[
+ \frac{B(n,m)}{m+1}\longrightarrow\max(\vartheta-2\gamma,0).
+\]
+If $\vartheta>2\gamma$, then for all large $m$ the longest run of such columns is central. If $\vartheta<2\gamma$, then $B(n,m)=O(\log m)$. Moreover, if $k$ is the least integer with $k(k+1)/2\ge\lfloor(m+1)^2/4\rfloor$ and $n\ge2k$, then every site in the columns $k+1,\dots,n-k$ has height $2$.
+\end{theorem}
+
+\begin{theorem}\label{thm:gamma}
+The constant $\gamma$ satisfies
+\[
+ 0.561<\frac{\arcosh3}\pi\le\gamma\le\frac1{\sqrt2}\quad\text{(proved by hand)},\qquad 0.588<\gamma\le0.699512\quad\text{(computer-assisted)} .
+\]
+\end{theorem}
+
+Thus a central band of positive proportion appears exactly when the aspect ratio exceeds $2\gamma$, a number between $1.176$ and $1.4$. In a $p\times q$ rectangle the two ends together occupy a length close to $2\gamma p$, to be compared with $\frac{2+3\sqrt2}2\,p=3.12\ldots\,p$ in~\cite[Theorem~5]{LBR00}. The theorem concerns bands that contain both long sides. Below the threshold, in particular on squares, there can still be a large inner square of height $2$.
+
+\subsection{Relation to earlier work}
+The corner law is a statement about the sandpile equation of Pegden and Smart~\cite{PS13} and of Levine, Pegden and Smart~\cite{LPS16,LPS17}. Pegden and Smart proved that the single-source sandpile on $\Z^d$ has a scaling limit, by a comparison between limits of integer functions. Their argument is local and gives the convergence of $L^{-2}u_L([L\,\cdot\,])$. In the plane, Levine, Pegden and Smart determined the admissible Hessians: the set $\Gb$ is a union of cones over the disks of an Apollonian circle packing of the plane~\cite[Theorem~1.1]{LPS17}. The comparison principle for integer functions that we use at every scale is in Kaiser's paper~\cite[Lemma~2.1]{Kai26}, and the quadratic $y(y-L)$ that starts our analysis of rectangles is used there and in~\cite{ShmOdd}.
+
+These results do not give the behaviour at a corner. The equation $D^2U\in\dG$ is invariant under dilations, and it is tempting to look for a homogeneous limit of the rescaled potentials at the corner. There is none, because the potential contains a multiple of $xy$ that grows with the number of scales. The starting point here is that $xy$ is an integer harmonic function that vanishes on both axes. So the \emph{integer} multiples of $xy$ act on discrete potentials without changing the heights, and the corner of the large square can be compared with the full smaller square:
+\begin{equation}\label{eq:idea}
+ \big|\,u_L(x,y)-u_m(x,y)-\alpha_L(m)\,xy\,\big|\le C\,xy\quad\text{on }\Lam_m,\qquad \alpha_L(m)=\frac{u_L(m,m)}{m^2},\quad m\le L .
+\end{equation}
+The error does not depend on $m$ and $L$. This makes the coefficient of $xy$ additive over scales up to a bounded error, and Hyers' argument~\cite{Hye41} turns the additivity into a logarithm. The proof of \eqref{eq:idea} needs the potential to be within $O(s^2)$ of a multiple of $xy$ on $[0,s]^2$ for every $s$, which we obtain by a compactness argument in which the only possible limits are harmonic polynomials.
+
+Theorem~\ref{thm:heights}(b),(c) uses one property of the packing: the function that describes $\dG$ is constant on no open set (Lemma~\ref{lem:levelset}). Hence, where the mean height is constant, a sandpile solution must be a quadratic polynomial (Lemma~\ref{lem:rigid}), and a quadratic polynomial that vanishes on the two axes has Laplacian zero. The bound $\kappa\le(1+\sqrt5)/2$ uses only the integrality of the second differences in the two coordinate directions. The bounds $1.475$ and $1.548$ use the packing, through test functions that are periodic in $\log r$.
+
+For rectangles, the decomposition into two ends and a central band for long rectangles is due to Le Borgne and Rossin. New are the constant $\gamma$, which locates the band for every aspect ratio, its bounds, and the statement that below the threshold no wide band exists. The last statement separates two things: a column may have height $2$ everywhere although its sites have toppled many times. We exclude this for more than $O(\log m)$ consecutive columns with an elementary estimate (Lemma~\ref{lem:rigidity}): an integer function that is harmonic, polynomially bounded and zero on the two long sides decays so fast that its high differences vanish.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects the comparison principles, for integer functions and for their limits. The results are proved in the following places.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}l@{\quad}l@{\quad}l@{\quad}l@{}}
+\hline
+Result & Content & Proved in & Computer used\\
+\hline
+Theorem~\ref{thm:corner} & corner law & Section~\ref{sec:corner}, with $\kappa>0$ from Proposition~\ref{prop:angular} & no\\
+Theorem~\ref{thm:kappa} & bounds for $\kappa$ & Propositions~\ref{prop:angular}, \ref{prop:golden} and \ref{prop:kappacert} & second pair\\
+Corollary~\ref{cor:dyadic} & sides $2^j-1$ & Section~\ref{ss:cert} & yes\\
+Theorem~\ref{thm:heights} & heights near a corner & Section~\ref{sec:heights} & no\\
+Theorem~\ref{thm:mean} & mean height of the square & Section~\ref{ss:mean} & no\\
+Theorem~\ref{thm:periodic} & solution of \eqref{eq:dilate} & Section~\ref{sec:periodic} & no\\
+Theorem~\ref{thm:front} & central bands & Section~\ref{sec:front} & no\\
+Theorem~\ref{thm:gamma} & bounds for $\gamma$ & Propositions~\ref{prop:sine}, \ref{prop:lowcert} and \ref{prop:upcert} & second pair\\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Comparison principles}\label{sec:prelim}
+
+\subsection{Integer functions}
+For a finite set $F\subset\Z^2$ and $z\in F$ let $\deg_F(z)$ be the number of neighbours of $z$ in $F$. For $D\subset\Z^2$ let $\partial D$ be the set of sites outside $D$ that have a neighbour in $D$. A nonempty finite set $F\subset D$ is a \emph{forbidden set} for $\eta\colon D\to\Z$ if $\eta(z)<\deg_F(z)$ for all $z\in F$. We say that $\eta$ is \emph{burnable} on $D$ if it has no forbidden set. Since a single site is not forbidden, a burnable $\eta$ is nonnegative. A stable configuration is recurrent if and only if it is burnable~\cite{Dha90,MD92}. If $\eta$ is burnable on $D$, then so is its restriction to every subset of $D$.
+
+The sandpile group of a finite set $V$ is the quotient of $\Z^V$ by the functions $\Delta w|_V$, where $w\colon\Z^2\to\Z$ vanishes outside $V$, and every class contains exactly one recurrent configuration~\cite{Dha90}. The identity $e_V$ is the recurrent configuration in the class of $0$. Hence $e_V=\Delta u_V$ on $V$ for such a function $u_V$, which is unique by the maximum principle. The stabilization of $e_V+e_V$ is $e_V$. If $t_V(z)$ denotes the number of topplings at $z$ in it, then $e_V=2e_V+\Delta t_V$ on $V$, so $t_V=-u_V$. For squares see~\cite[Lemma~2.2]{ShmOdd}. By uniqueness $u_V$ has all the symmetries of $V$.
+
+\begin{lemma}[{\cite[Lemma~2.1]{Kai26}, \cite[Lemma~2.3]{ShmOdd}}]\label{lem:comp}
+Let $D\subset\Z^2$ be finite and let $v,w\colon D\cup\partial D\to\Z$. Suppose that $\Delta v$ is burnable on $D$, that $\Delta w\le3$ on $D$, and that $v\le w$ on $\partial D$. Then $v\le w$ on $D$.
+\end{lemma}
+
+Since the later sections rest on this lemma, we give the short proof.
+
+\begin{proof}
+Suppose that $v-w$ has a positive maximum $t$ on $D$, and let $F$ be the set of sites of $D$ at which $v-w=t$. Let $z\in F$. The function $v-w-t$ vanishes at $z$ and at its neighbours in $F$, and it is at most $-1$ at the other neighbours of $z$: at those in $D$ because $v-w$ is integer valued, and at those in $\partial D$ because $v\le w$ there. Hence $\Delta v(z)\le\Delta w(z)-(4-\deg_F(z))\le\deg_F(z)-1$. So $F$ is a forbidden set for $\Delta v$, which is a contradiction.
+\end{proof}
+
+We use the lemma mostly in two forms. First, $u_V$ is the least integer function $w$ on $V\cup\partial V$ with $w\ge0$ on $\partial V$ and $\Delta w\le3$ on $V$. Second, the function $xy$ is integer valued and harmonic on $\Z^2$. So if $v$ satisfies the hypothesis, then so does $v+kxy$ for every integer $k$.
+
+We also use the minimum rule: if $v=\min_iv_i$ for finitely many functions $v_i$ and $v(z)=v_i(z)$, then $\Delta v(z)\le\Delta v_i(z)$. Consequently the pointwise minimum of a family of integer functions that are bounded below satisfies $\Delta\le K$ if all members do.
+
+\begin{lemma}\label{lem:edges}
+If $\eta$ is burnable on $D$ and $S\subset D$ is finite, then $\sum_{z\in S}\eta(z)\ge2|S|-\frac12\mathrm{e}(S)$, where $\mathrm e(S)$ is the number of edges between $S$ and its complement in $\Z^2$.
+\end{lemma}
+
+\begin{proof}
+Remove sites from $S$ one at a time. Since the current set $F$ is not forbidden, it contains a site $z$ with $\eta(z)\ge\deg_F(z)$; remove it. Each edge inside $S$ is counted in $\deg_F(z)$ exactly once, when its first endpoint is removed. So $\sum_S\eta$ is at least the number of edges inside $S$, which is $\frac12(4|S|-\mathrm e(S))$.
+\end{proof}
+
+\begin{lemma}\label{lem:crude}
+Let $L\ge2$, let $V\subset\Z\times\{1,\dots,L-1\}$ be finite, and let $q(y)=y(y-L)$. Then $q(y)\le u_V(x,y)\le0$ for $0\le y\le L$. In particular $|u_L(x,y)|\le L\min(x,y,L-x,L-y)$ and $|u_L|\le L^2/4$ on $\{0,\dots,L\}^2$.
+\end{lemma}
+
+\begin{proof}
+Since $\Delta u_V=e_V\ge0$ on $V$ and $u_V=0$ on $\partial V$, the maximum principle gives $u_V\le0$. The function $q$, as a function of $(x,y)$, has $\Delta q=2$. The constant $2$ is burnable, because a site of a finite set $F$ at which $x+y$ is maximal has $\deg_F\le2$. On $\partial V$ we have $0\le y\le L$ and $q\le0=u_V$. Lemma~\ref{lem:comp} gives $q\le u_V$ on $V$; outside $V$ we have $u_V=0\ge q$. The last sentence follows by the symmetries of the square.
+\end{proof}
+
+\subsection{Admissible Hessians}\label{ss:Gamma}
+Let $\mathcal S$ be the space of real symmetric $2\times2$ matrices, and write $A\le B$ if $B-A$ is positive semidefinite. Following~\cite{PS13,LPS16}, let $\Gamma$ be the set of all $A\in\mathcal S$ for which there is a function $W\colon\Z^2\to\Z$ with
+\begin{equation}\label{eq:Gamma}
+ \Delta W\le3\quad\text{and}\quad W(z)\ge\tfrac12z^tAz\qquad\text{for all }z\in\Z^2 .
+\end{equation}
+If $A\le B$ and $B\in\Gamma$, then $A\in\Gamma$. Hence $\Gb$ and $\Gi$ have the same property, and $A-\eps I\in\Gi$ whenever $A\in\Gb$ and $\eps>0$. We use the coordinates
+\[
+ M(a,b,c)=\frac12\begin{pmatrix}c+a&b\\ b&c-a\end{pmatrix},\qquad \operatorname{tr}M(a,b,c)=c .
+\]
+The eigenvalues of $M(a,b,c)$ are $(c\pm|(a,b)|)/2$, so
+\begin{equation}\label{eq:cone}
+ M(a,b,c)\le M(a',b',c')\iff c'-c\ge|(a,b)-(a',b')| .
+\end{equation}
+
+Let $\mathcal B$ be the Apollonian packing of the strip $0\le a\le2$ generated by the lines $a=0$, $a=2$ and the circle with centre $(1,0)$ and radius $1$, together with all its translates by $(2k,0)$, $k\in\Z$; lines are not counted as members of $\mathcal B$. For $C\in\mathcal B$ let $z_C$ be the centre and $h_C$ the radius.
+
+\begin{theorem}[Levine, Pegden and Smart~{\cite[Theorem~1.1]{LPS17}}]\label{thm:LPS}
+One has $M(a,b,c)\in\Gb$ if and only if $c\le c_*(a,b)$, where
+\begin{equation}\label{eq:cstar}
+ c_*(z)=2+\sup_{C\in\mathcal B}\big(h_C-|z-z_C|\big),\qquad z=(a,b)\in\R^2 .
+\end{equation}
+\end{theorem}
+
+In~\cite{LPS17} the bound on the Laplacian is $1$ instead of $3$. There a matrix of positive trace is integer superharmonic if and only if it lies below a matrix attached to a circle of $\mathcal B$. The translation to \eqref{eq:Gamma} is carried out in~\cite[Section~1.2]{LPS16}, and \eqref{eq:cone} gives the form \eqref{eq:cstar}. The function $c_*$ is Lipschitz, so $\Gi=\{c<c_*(a,b)\}$ and $\dG=\{c=c_*(a,b)\}$. The disks bounded by the circles of $\mathcal B$ have disjoint interiors, and their union is dense in the plane, since the residual set of an Apollonian packing has area zero~\cite{KS43}. Hence
+\begin{equation}\label{eq:cstar2}
+ c_*(z)=2+h_C-|z-z_C|\ \text{ if }|z-z_C|\le h_C,\qquad c_*(z)=2\ \text{ outside all disks.}
+\end{equation}
+In particular $2\le c_*\le3$. The packing is invariant under $(a,b)\mapsto(a+2,b)$, $(a,b)\mapsto(a,b+2)$ and $(a,b)\mapsto(-a,b)$. The second symmetry expresses the invariance of $\Gamma$ under the addition of the Hessian of $xy$.
+
+\begin{lemma}\label{lem:levelset}
+No level set of $c_*$ has an interior point.
+\end{lemma}
+
+\begin{proof}
+A nonempty open set meets the interior of one of the disks. By \eqref{eq:cstar2} a level set meets the interior of a disk in a circle, a point or the empty set.
+\end{proof}
+
+\begin{definition}\label{def:sol}
+Let $\Omega\subset\R^2$ be open, and let $v$ be a continuous function on $\Omega$ whose distributional Laplacian is locally bounded. Then $v$ has a second-order Taylor expansion at almost every point, with $\operatorname{tr}D^2v=\Delta v$ almost everywhere~\cite[Proposition~2.4]{PS13}. We call $v$ a \emph{supersolution} if $D^2v\in\Gb$ almost everywhere, a \emph{subsolution} if $D^2v\notin\Gi$ almost everywhere, and a \emph{sandpile solution} if it is both, that is, if $D^2v\in\dG$ almost everywhere.
+\end{definition}
+
+If $v$ is a supersolution, a subsolution or a sandpile solution, then so are $\rho^{-2}v(\rho\,\cdot)$ for $\rho>0$ and $v+kxy$ for $k\in\Z$. The following principle is the comparison step in the uniqueness proof of~\cite[Theorem~4.2]{PS13}. For viscosity solutions it is~\cite[Proposition~2.7]{LPS16}.
+
+\begin{lemma}\label{lem:ccomp}
+Let $\Omega\subset\R^2$ be bounded and open, and let $v,w\in C(\overline\Omega)$ be a subsolution and a supersolution in $\Omega$. Then $\max_{\overline\Omega}(v-w)=\max_{\partial\Omega}(v-w)$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $v-w$ has a larger maximum on $\overline\Omega$ than on $\partial\Omega$. For small $\eps>0$ the same holds for $\psi(z)=v(z)-w(z)+\eps|z|^2$. Let $z_0\in\Omega$ be a maximum point of $\psi$. Then $\psi_1(z)=\psi(z)-\frac\eps2|z-z_0|^2$ has a strict maximum at $z_0$. By~\cite[Proposition~2.5]{PS13}, applied in a small ball about $z_0$, the set of points at which $\psi_1$ is twice differentiable with negative definite Hessian has positive measure. So there is a point $z$ in it at which $v$ and $w$ are twice differentiable, $D^2v(z)\notin\Gi$ and $D^2w(z)\in\Gb$. At this point $D^2v(z)-D^2w(z)+2\eps I-\eps I\le0$, that is, $D^2v(z)\le D^2w(z)-\eps I\in\Gi$. Hence $D^2v(z)\in\Gi$, a contradiction.
+\end{proof}
+
+\subsection{Limits of integer functions}
+For a function $u$ on $\Z^2$ and $L>0$ let $u^{(L)}(z)=L^{-2}u([Lz])$, where $[\,\cdot\,]$ is a nearest lattice point.
+
+\begin{lemma}\label{lem:limit}
+Let $\Omega\subset\R^2$ be open, let $L_j\to\infty$, and let $u_j\colon\Z^2\to\Z$. Suppose that for every compact $K\subset\Omega$ and all large $j$ one has $\Delta u_j\le3$ on $L_jK\cap\Z^2$, $\Delta u_j$ is burnable on $L_jK\cap\Z^2$, and $u_j^{(L_j)}$ is bounded on $K$ uniformly in $j$.
+\begin{enumerate}
+\item[(a)] A subsequence of $u_j^{(L_j)}$ converges locally uniformly in $\Omega$.
+\item[(b)] If $u_j^{(L_j)}\to v$ locally uniformly in $\Omega$, then $\Delta u_j([L_j\,\cdot\,])\to\Delta v$ weakly-$*$ in $L^\infty(K)$ for every compact $K\subset\Omega$, $2\le\Delta v\le3$, and $v$ is a sandpile solution in $\Omega$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+On $K$ we have $0\le\Delta u_j\le3$, so (a) is~\cite[Proposition~2.3]{PS13} and a diagonal extraction.
+
+For (b) let $\phi\in C_c^\infty(\Omega)$. Summation by parts and Taylor's formula give
+\[
+ L_j^{-2}\sum_{z\in\Z^2}\Delta u_j(z)\,\phi(z/L_j)=L_j^{-2}\sum_zu_j(z)\,\Delta[\phi(\cdot/L_j)](z)\longrightarrow\int v\,\Delta\phi .
+\]
+The functions $\Delta u_j([L_j\,\cdot\,])$ are bounded on compact sets, so they converge weakly-$*$ to a bounded function, which is the distributional Laplacian of $v$, and $\Delta v\le3$. Let $\phi\ge0$. For $s>0$ apply Lemma~\ref{lem:edges} to $S_s=\{z:\phi(z/L_j)>s\}$ and integrate over $s$:
+\[
+ \sum_z\Delta u_j(z)\phi(z/L_j)\ge2\sum_z\phi(z/L_j)-\frac12\sum_{z\sim w}|\phi(z/L_j)-\phi(w/L_j)| ,
+\]
+where the last sum runs over unordered pairs of neighbours. It has $O(L_j^2)$ nonzero terms of size $O(L_j^{-1})$. Divide by $L_j^2$ and let $j\to\infty$ to get $\int\phi\,\Delta v\ge2\int\phi$.
+
+It remains to locate the Hessian at a point $z_0\in\Omega$ at which $v$ is twice differentiable. Put $H=D^2v(z_0)$ and $z_j=[L_jz_0]$, let $b_j\in\Z^2$ be a nearest lattice point to $L_j\nabla v(z_0)$, and let
+\[
+ v_j(\xi)=u_j(z_j+\xi)-u_j(z_j)-b_j\cdot\xi,\qquad\xi\in\Z^2 .
+\]
+By Taylor's formula at $z_0$ and the uniform convergence, for every $\eps>0$ there is $\rho_0>0$ such that the closed disk of radius $2\rho_0$ about $z_0$ lies in $\Omega$ and such that for every $\rho\in(0,\rho_0]$ and all large $j$
+\begin{equation}\label{eq:taylor}
+ \big|v_j(\xi)-\tfrac12\xi^tH\xi\big|\le\frac\eps{32}\,\rho^2L_j^2\qquad(|\xi|\le\rho L_j).
+\end{equation}
+
+First, $H\in\Gb$. We follow the construction in the proof of~\cite[Lemma~4.1]{PS13}. That lemma is stated for functions with $\Delta u_j\le3$ on all of $\Z^2$, and the construction shows that a ball is enough. Fix $\eps>0$ and $\rho\in(0,\rho_0]$, take $j$ large, so that $\Delta u_j\le3$ where $|z-z_j|\le\rho L_j$, and put $R=\rho L_j$ and $\psi(y)=\frac12y^t(H-\eps I)y$. For $y\in\Z^2$ define
+\[
+ W(y)=\min_{|\xi|\le R}\Big(v_j(\xi)+\lceil\nabla\psi(y-\xi)\rceil\cdot\xi+\lceil\psi(y-\xi)\rceil\Big),
+\]
+where the minimum is over $\xi\in\Z^2$ and $\lceil\cdot\rceil$ is taken in each coordinate. Since $\psi(y)=\psi(y-\xi)+\nabla\psi(y-\xi)\cdot\xi+\psi(\xi)$, the expression in the bracket is at least $\psi(y)+\frac\eps2|\xi|^2-\sqrt2\,|\xi|+v_j(\xi)-\frac12\xi^tH\xi$. So $W\ge\psi-\frac\eps{32}R^2-\frac1\eps$ by \eqref{eq:taylor}. For $\xi=0$ the bracket is $\lceil\psi(y)\rceil<\psi(y)+1$, and for $|\xi|\ge R/2$ it exceeds $\psi(y)+1$ if $j$ is large. So the minimum is attained with $|\xi|<R/2$. If $y'$ is a neighbour of $y$, then $\xi+y'-y$ is admissible in the minimum for $y'$ and gives the same point $y-\xi$. Hence $\Delta W(y)\le\Delta v_j(\xi)=\Delta u_j(z_j+\xi)\le3$. Adding a large integer constant to $W$ we obtain a function as in \eqref{eq:Gamma} for $A=H-\eps I$. So $H-\eps I\in\Gamma$ for all $\eps>0$, and $H\in\Gb$.
+
+Second, suppose that $H\in\Gi$. Then there are $\eps>0$ and $W\colon\Z^2\to\Z$ with $\Delta W\le3$ and $W(z)\ge\frac12z^t(H+2\eps I)z$. Take $\rho\in(0,\rho_0]$ for this $\eps$ and put
+\[
+ w_j(z)=W(z-z_j)-W(0)+b_j\cdot(z-z_j)+u_j(z_j)-1 .
+\]
+This is an integer function with $\Delta w_j\le3$ and $w_j(z_j)=u_j(z_j)-1$. Write $\xi=z-z_j$. For $\rho L_j/2\le|\xi|\le\rho L_j$
+\[
+ w_j(z)-u_j(z)=W(\xi)-W(0)-v_j(\xi)-1\ge\eps|\xi|^2-\frac\eps{32}\rho^2L_j^2-W(0)-1,
+\]
+which is positive for large $j$ by \eqref{eq:taylor}. Let $D=\{z:|z-z_j|<\frac34\rho L_j\}$. Then $u_j\le w_j$ on $\partial D$, and Lemma~\ref{lem:comp} gives $u_j\le w_j$ on $D$, which is false at $z_j$. So $H\in\dG$.
+\end{proof}
+
+\begin{proposition}\label{prop:limit}
+Let $\ell$ be a positive integer, $\Omega=(0,\ell)\times(0,1)$ and $V_L=L\Omega\cap\Z^2$ for integers $L\ge2$. Then $u_{V_L}^{(L)}$ converges uniformly on $\overline\Omega$, as $L\to\infty$, to a function $U\in C(\overline\Omega)$ with $U=0$ on $\partial\Omega$. The function $U$ is a sandpile solution in $\Omega$, $2\le\Delta U\le3$, and $e_{V_L}([L\,\cdot\,])\to\Delta U$ weakly-$*$ in $L^\infty(\Omega)$. The extension of $U$ to $\R^2$ by odd reflections across the lines that bound $\Omega$ has a bounded distributional Laplacian, namely the reflected extension of $\Delta U$; in particular $U\in C^1(\overline\Omega)$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:crude}, applied also with the coordinates interchanged, $|u_{V_L}|\le L^2/4$ and
+\begin{equation}\label{eq:edge}
+ |u_{V_L}(x,y)|\le\ell L\min(x,\ell L-x,y,L-y).
+\end{equation}
+So Lemma~\ref{lem:limit}(a) applies, and by \eqref{eq:edge} the convergence of a subsequence is uniform up to the boundary, where the limit is zero. By Lemma~\ref{lem:limit}(b) the limit is a sandpile solution with Laplacian in $[2,3]$. Two subsequential limits have the same boundary values, so they agree by Lemma~\ref{lem:ccomp}. This gives the convergence.
+
+Extend $u_{V_L}$ to $\Z^2$ by odd reflections across $x=0$, $x=\ell L$, $y=0$, $y=L$. The extension vanishes on the reflection lines, its Laplacian is zero there, and elsewhere it is $\pm e_{V_L}$ at the reflected site. Passing to the limit as in the first step of the proof of Lemma~\ref{lem:limit}(b), we see that the Laplacian of the extended $U$ is the reflected extension of $\Delta U$. Locally, a function with bounded Laplacian is the sum of the Newtonian potential of its Laplacian and a harmonic function, so it is of class $C^1$~\cite[Lemma~4.1]{GT01}.
+\end{proof}
+
+\section{Long rectangles}\label{sec:front}
+
+This section proves Theorems~\ref{thm:front} and~\ref{thm:gamma}. We subtract from the potential the quadratic that has height $2$ everywhere. The difference is supported near the two short sides if the rectangle is long, and each end is then described by one function on a half-infinite strip.
+
+Throughout, $V=\{1,\dots,n\}\times\{1,\dots,m\}$, $L=m+1$ and $q(y)=y(y-L)$. Put
+\[
+ d_V=u_V-q\qquad\text{on }\{0,\dots,n+1\}\times\{0,\dots,L\}.
+\]
+By Lemma~\ref{lem:crude},
+\begin{equation}\label{eq:dbound}
+ 0\le d_V(x,y)\le y(L-y)\le L^2/4 .
+\end{equation}
+Since $\Delta q=2$, the identity is $e_V=2+\Delta d_V$. The function $d_V$ vanishes for $y\in\{0,L\}$ and equals $y(L-y)$ for $x\in\{0,n+1\}$. By Lemma~\ref{lem:comp}, $d_V$ is the least integer function with $\Delta\le1$ on $V$ that is at least $y(L-y)$ for $x\in\{0,n+1\}$ and nonnegative for $y\in\{0,L\}$.
+
+In the toppling picture, $d_V$ counts the topplings in the stabilization of the pile that has two grains at every site and $y(L-y)$ further grains at every site next to a short side. We do not use this description in the proofs.
+
+\subsection{One end}
+Let $\Sigma=\{1,2,\dots\}\times\{1,\dots,m\}$. We define $d_m$, the \emph{one-ended function}, as the pointwise minimum of all integer functions $w\ge0$ on $\{0,1,2,\dots\}\times\{0,\dots,L\}$ with
+\begin{equation}\label{eq:class}
+ w(0,y)\ge y(L-y)\quad(0\le y\le L),\qquad\Delta w\le1\ \text{ on }\Sigma.
+\end{equation}
+For an integer $A\ge0$ let $\operatorname{tri}(A)$ be the least integer $k\ge0$ with $\binom{k+1}2\ge A$. For an integer $k\ge0$ the function $\binom{\max(k-x,0)+1}2$ has second difference $1$ in $x$ for $1\le x\le k$ and $0$ for $x>k$. With $k=\operatorname{tri}(\lfloor L^2/4\rfloor)$ it satisfies \eqref{eq:class}. The function $y(L-y)$, whose Laplacian is $-2$, satisfies \eqref{eq:class} as well. By the minimum rule $d_m$ has the properties in \eqref{eq:class}, and
+\begin{equation}\label{eq:dm}
+ 0\le d_m(x,y)\le\min\Big(y(L-y),\,\binom{\max(k-x,0)+1}2\Big),\qquad k=\operatorname{tri}(\lfloor L^2/4\rfloor).
+\end{equation}
+In particular $d_m(0,y)=y(L-y)$, and $d_m(x,\cdot)=0$ for $x\ge k$. Let $\sigma_m$ be the largest $x\ge1$ such that $d_m(x,\cdot)$ is not identically zero, and $\sigma_m=0$ if there is none. We call $\sigma_m$ the \emph{front column}. Then $\sigma_m\le k-1$.
+
+\begin{lemma}\label{lem:one}
+\begin{enumerate}
+\item[(a)] For $(x,y)\in\Sigma$ one has $d_m(x,y)>0$ if and only if $x\le\sigma_m$.
+\item[(b)] The configuration $\eta=2+\Delta d_m$ on $\Sigma$ has values in $\{0,1,2,3\}$ and is burnable. It equals $3$ on column $\sigma_m+1$ and $2$ on all columns $x\ge\sigma_m+2$.
+\item[(c)] If $j\ge0$ and $A$ are integers with $d_m(j,\cdot)\le A$, then $d_m(j+x,y)\le\binom{\max(\operatorname{tri}(A)-x,0)+1}2$ for all $x\ge0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $m=1$ we have $L=2$ and $\operatorname{tri}(1)=1$, so $d_1$ vanishes on $\Sigma$ and $\sigma_1=0$. Let $m\ge2$. At a site of $\Sigma$ where $d_m$ vanishes, the sum of the four neighbouring values is $\Delta d_m\le1$. A site $(1,y)$ has the neighbour $(0,y)$ with the value $y(L-y)\ge m\ge2$, so $d_m>0$ on column $1$. Suppose that $d_m>0$ on column $x\ge1$, and that $d_m(x+1,y)=0$ for some $1\le y\le m$. The left neighbour contributes at least $1$, so the vertical neighbours in column $x+1$ have the value $0$. By induction $d_m$ vanishes on the whole column $x+1$. Then the function that equals $d_m$ on the columns up to $x+1$ and $0$ beyond satisfies \eqref{eq:class}, and by minimality $d_m=0$ on all columns beyond $x+1$. So the set $\{d_m>0\}\cap\Sigma$ consists of the columns $1,\dots,\sigma_m$.
+
+(b) Let $F\subset\Sigma$ be finite and nonempty, and let $F_0=F\cap\{d_m=0\}$. If $F_0\ne\emptyset$, choose $z\in F_0$ with $x+y$ maximal. At most two neighbours of $z$ lie in $F_0$, and each neighbour of $z$ in $F\setminus F_0$ contributes at least $1$ to $\Delta d_m(z)\ge0$. Hence $\eta(z)\ge2+|\{z'\in F\setminus F_0:z'\sim z\}|\ge\deg_F(z)$, and $F$ is not forbidden. If $F_0=\emptyset$, consider $w=d_m-1_F\ge0$. At sites of $\Sigma\setminus F$ its Laplacian is at most $\Delta d_m$, and at $z\in F$ it is $\Delta d_m(z)+4-\deg_F(z)$. If $F$ were forbidden, the last number would be at most $1$, so $w$ would satisfy \eqref{eq:class}, against the minimality of $d_m$. So $\eta$ is burnable, hence nonnegative, and $\eta\le3$. On column $\sigma_m+1$ the function $d_m$ vanishes, and each site has a left neighbour with a positive value. So $1\le\Delta d_m\le1$ there. Beyond this column $\Delta d_m=0$.
+
+(c) Let $w=d_m$ on the columns $x\le j$, and $w(j+x,y)=\min(d_m(j+x,y),\binom{\max(\operatorname{tri}(A)-x,0)+1}2)$ for $x\ge0$. The two definitions agree on column $j$. On the columns up to $j$ the values of $w$ at the site itself are those of $d_m$ and the neighbouring values are not larger, so $\Delta w\le1$. On later columns the minimum rule applies. So $w$ satisfies \eqref{eq:class}, and $d_m\le w$.
+\end{proof}
+
+\begin{lemma}\label{lem:rect}
+\begin{enumerate}
+\item[(a)] $d_V\ge d_m$ on $V$.
+\item[(b)] If $n\ge2\sigma_m+2$, then $d_V(x,y)=d_m(x,y)+d_m(n+1-x,y)$ on $V$. In this case $e_V=3$ on the columns $\sigma_m+1$ and $n-\sigma_m$, $e_V=2$ on the $n-2\sigma_m-2$ columns between them, and $d_V$ vanishes exactly on the columns $\sigma_m+1,\dots,n-\sigma_m$.
+\item[(c)] If $n\le2\sigma_m+1$, then $d_V>0$ on $V$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) On $V$ the function $q+d_m$ has burnable Laplacian by Lemma~\ref{lem:one}(b), and $q+d_V=u_V$ has Laplacian at most $3$. On $\partial V$ we have $d_m\le d_V$: this is an equality for $x=0$ and for $y\in\{0,L\}$, and for $x=n+1$ it is $d_m\le y(L-y)$ from \eqref{eq:dm}. Apply Lemma~\ref{lem:comp}.
+
+(b) Let $w$ be the right-hand side. The first summand vanishes on the columns $x>\sigma_m$ and the second on the columns $x\le n-\sigma_m$, and $\sigma_m+1\le n-\sigma_m$. So the Laplacians of the two summands are supported on disjoint sets of columns, $\{x\le\sigma_m+1\}$ and $\{x\ge n-\sigma_m\}$, and $\Delta w\le1$ on $V$. On $\partial V$ we have $w=d_V$. By the least property of $d_V$, $d_V\le w$. By (a) and its reflected form, $d_V$ is at least each of the two summands, and at every site at least one of them vanishes. So $d_V\ge w$. The remaining statements follow from Lemma~\ref{lem:one}(b).
+
+(c) By (a) and reflection, $d_V>0$ on the columns $x\le\sigma_m$ and on the columns $x\ge n+1-\sigma_m$. If $n\le2\sigma_m$, these are all columns. If $n=2\sigma_m+1$, one column is left. Every site in it has a left and a right neighbour at which $d_V>0$; if $\sigma_m=0$, these are boundary sites with the value $y(L-y)>0$. If $d_V$ vanished at the site, its Laplacian there would be at least $2$, but it is at most $1$.
+\end{proof}
+
+\subsection{Long runs of columns of height two}
+On consecutive columns in which $e_V=2$ everywhere, $d_V$ is a harmonic function. It need not vanish there. The next lemma shows that it vanishes on the middle column if there are enough such columns.
+
+\begin{lemma}\label{lem:rigidity}
+Let $r\ge1$, let $w$ be a function on $\{c-r,\dots,c+r\}\times\{0,\dots,L\}$ with $w=0$ for $y\in\{0,L\}$ and $|w|\le K$, and let $w$ be harmonic at the sites with $|x-c|<r$ and $0<y<L$. Extend $w(c,\cdot)$ to an odd function on $\Z$ with period $2L$. Its forward difference of order $r$ in $y$ is bounded by $4LK\,(e\arsinh1)^{-r}$. If $w(c,\cdot)$ is integer valued and $4LK<(e\arsinh1)^r$, then $w(c,\cdot)=0$.
+\end{lemma}
+
+\begin{proof}
+Extend all columns of $w$ to odd functions of $y$ with period $2L$. The extension is harmonic for $|x-c|<r$ and all $y$; on the reflection lines this holds because the horizontal neighbours have the value $0$ and the vertical ones cancel. For $\theta\in\frac{\pi}{L}\{-L+1,\dots,L\}$ let $\widehat w(x,\theta)=\frac1{2L}\sum_{y=1}^{2L}w(x,y)e^{-i\theta y}$, so $|\widehat w|\le K$. Harmonicity gives
+\[
+ \widehat w(x-1,\theta)+\widehat w(x+1,\theta)=(4-2\cos\theta)\,\widehat w(x,\theta)=2\cosh(\mu)\,\widehat w(x,\theta),\qquad 2\sinh\frac\mu2=b:=2\Big|\sin\frac\theta2\Big| .
+\]
+The even part $S(j)=\widehat w(c+j,\theta)+\widehat w(c-j,\theta)$ satisfies the same recurrence with $S(1)=\cosh(\mu)S(0)$. So $S(r)=\cosh(r\mu)S(0)$, and
+\[
+ |\widehat w(c,\theta)|=\frac{|\widehat w(c-r,\theta)+\widehat w(c+r,\theta)|}{2\cosh(r\mu)}\le2Ke^{-r\mu}.
+\]
+Since $0\le b\le2$ and $\arsinh$ is concave on $[0,\infty)$, $\mu=2\arsinh(b/2)\ge b\arsinh1$. The difference of order $r$ multiplies the coefficient at $\theta$ by $(e^{i\theta}-1)^r$, which has modulus $b^r$. We have $be^{-b\arsinh1}\le1/(e\arsinh1)$ for $b\ge0$. Sum over the $2L$ values of $\theta$ to obtain the bound.
+
+In the last statement the difference of order $r$ is an integer of modulus less than $1$, so it vanishes identically. Then $\widehat w(c,\theta)=0$ for all $\theta\ne0$, and $w(c,\cdot)$ is constant. Being odd, it is zero.
+\end{proof}
+
+By \eqref{eq:dbound} the lemma applies to $d_V$ with $K=L^2/4$. Let $r_m$ be the least integer $r\ge1$ with $(e\arsinh1)^r>L^3$. Since $e\arsinh1>2.39$, $r_m=O(\log L)$.
+
+\begin{proposition}\label{prop:band}
+Let $b_0=\max(n-2\sigma_m-2,0)$. Then $b_0\le B(n,m)\le\max(b_0,2r_m-2)$. If $B(n,m)>2r_m-2$, then the longest run of columns of height $2$ is unique and consists of the columns $\sigma_m+2,\dots,n-\sigma_m-1$.
+\end{proposition}
+
+\begin{proof}
+The lower bound is Lemma~\ref{lem:rect}(b). Consider a run of at least $2r_m-1$ consecutive columns on which $e_V=2$. By Lemma~\ref{lem:rigidity}, applied to $2r_m-1$ of them and their two neighbouring columns, $d_V$ vanishes on one of these columns. By Lemma~\ref{lem:rect}(c), $n\ge2\sigma_m+2$, and by Lemma~\ref{lem:rect}(b) the column is one of $\sigma_m+1,\dots,n-\sigma_m$. On the first and the last of these $e_V=3$, so the run lies strictly between them and has at most $b_0$ columns.
+\end{proof}
+
+\subsection{The front constant}
+
+\begin{proposition}\label{prop:gamma}
+The rescaled functions $L^{-2}d_m([L\,\cdot\,])$ converge uniformly on $[0,1]^2$, as $m=L-1\to\infty$, to a continuous function $G\ge0$ with $G(0,t)=t(1-t)$ and $G(s,0)=G(s,1)=0$. In $(0,1)^2$ one has $0\le\Delta G\le1$. Let
+\[
+ \gamma=\sup\{s\in[0,1]:G(s,t)>0\text{ for some }t\in[0,1]\}.
+\]
+Then $\gamma>0$, and $\sigma_m/(m+1)\to\gamma$. Moreover, if $G(s,\cdot)\le A$ for some $s\in[0,1]$ and $A\ge0$, then
+\begin{equation}\label{eq:cap}
+ G(s+r,t)\le\tfrac12\max(\sqrt{2A}-r,0)^2\quad(0\le r\le1-s),\qquad\gamma\le s+\sqrt{2A}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $V$ be the rectangle with $n=2L-1$ columns and $m=L-1$ rows. By \eqref{eq:dm}, $\sigma_m\le\operatorname{tri}(\lfloor L^2/4\rfloor)=L/\sqrt2+O(1)$. So $n\ge2\sigma_m+2$ and $n+1-\sigma_m>L$ for large $L$. By Lemma~\ref{lem:rect}(b), $d_m=d_V=u_V-q$ on the columns $0,\dots,L$. Proposition~\ref{prop:limit} with $\ell=2$ gives the convergence, with $G(s,t)=U(s,t)+t(1-t)$, where $U$ is the limit there. It also gives $\Delta G=\Delta U-2\in[0,1]$ and the boundary values.
+
+If $G(s,t)>0$, then $\sigma_m\ge[Ls]$ for large $m$, so $\liminf\sigma_m/L\ge\gamma$. We have $\gamma>0$ since $G(0,\frac12)=\frac14$. Let $G(s,\cdot)\le A$ and let $A_L$ be the maximum of $d_m$ on column $[Ls]$, so that $A_L\le(A+o(1))L^2$ and $\operatorname{tri}(A_L)\le(\sqrt{2A}+o(1))L$. Lemma~\ref{lem:one}(c) yields the first part of \eqref{eq:cap} and $\limsup\sigma_m/L\le s+\sqrt{2A}$. For $s\in(\gamma,1]$ we may take $A=0$. Hence $\limsup\sigma_m/L\le\gamma$. (By \eqref{eq:dm}, $\gamma\le1/\sqrt2<1$.) This proves the convergence and the second part of \eqref{eq:cap}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:front}]
+If $n/L\to\vartheta$, then $b_0/L\to\max(\vartheta-2\gamma,0)$ by Proposition~\ref{prop:gamma}, and $r_m=O(\log L)$. Proposition~\ref{prop:band} gives the first limit. If $\vartheta>2\gamma$, then $b_0>2r_m-2$ for large $m$, and the longest run is the central one. If $\vartheta<2\gamma$, then $b_0=0$ for large $m$ and $B(n,m)\le2r_m-2$. For the last statement recall that $\sigma_m\le k-1$, where $k=\operatorname{tri}(\lfloor L^2/4\rfloor)$ is the integer in the theorem. If $n\ge2k$, then Lemma~\ref{lem:rect}(b) applies, and the columns $k+1,\dots,n-k$ are among the columns $\sigma_m+2,\dots,n-\sigma_m-1$.
+\end{proof}
+
+\subsection{Bounds for \texorpdfstring{$\gamma$}{gamma} by hand}
+The bound $\gamma\le1/\sqrt2$ follows from \eqref{eq:cap} with $s=0$ and $A=\frac14$. The lower bound has a finite version.
+
+\begin{proposition}\label{prop:sine}
+Let $m\ge1$, $L=m+1$ and $\mu=2\arsinh(\sin\frac\pi{2L})$. Then $\cosh((\sigma_m+\frac32)\mu)\ge3\cosh\frac\mu2$. Consequently $\gamma\ge\arcosh(3)/\pi>0.561$.
+\end{proposition}
+
+\begin{proof}
+Write $\varsigma(y)=\sin(\pi y/L)$ and put
+\[
+ A_x=\sum_{y=1}^md_m(x,y)\varsigma(y),\qquad F_x=\sum_{y=1}^m\Delta d_m(x,y)\varsigma(y),\qquad S=\sum_{y=1}^m\varsigma(y).
+\]
+Then $F_x\le S$ for $x\ge1$. Summation by parts in $y$, where $d_m$ vanishes at $y=0,L$ and the second difference of $\varsigma$ is $-4\sin^2(\frac\pi{2L})\varsigma=-(2\cosh\mu-2)\varsigma$, gives
+\begin{equation}\label{eq:rec}
+ A_{x-1}-2\cosh(\mu)A_x+A_{x+1}=F_x\qquad(x\ge1).
+\end{equation}
+The second difference of $y(L-y)$ is $-2$. In the same way $-(2\cosh\mu-2)A_0=-2S$, that is, $A_0=S/(\cosh\mu-1)$. Let $\sigma=\sigma_m$, so $A_{\sigma+1}=A_{\sigma+2}=0$. Multiply \eqref{eq:rec} by $\sinh(x\mu)$ and sum over $1\le x\le\sigma+1$. The coefficient of $A_x$ is $\sinh((x+1)\mu)+\sinh((x-1)\mu)-2\cosh(\mu)\sinh(x\mu)=0$ for $1\le x\le\sigma$, and that of $A_0$ is $\sinh\mu$. Hence
+\[
+ \frac{S\sinh\mu}{\cosh\mu-1}=\sum_{x=1}^{\sigma+1}F_x\sinh(x\mu)\le S\sum_{x=1}^{\sigma+1}\sinh(x\mu)=S\,\frac{\cosh((\sigma+\frac32)\mu)-\cosh\frac\mu2}{2\sinh\frac\mu2}.
+\]
+The left-hand side is $S\cosh(\frac\mu2)/\sinh(\frac\mu2)$, and the inequality follows. As $L\to\infty$, $L\mu\to\pi$ and $\sigma_m\mu\to\pi\gamma$, so $\cosh(\pi\gamma)\ge3$. Finally, $\arcosh3=\log(3+2\sqrt2)>1.7627$.
+\end{proof}
+
+\subsection{Bounds for \texorpdfstring{$\gamma$}{gamma} with computer assistance}\label{ss:gammacert}
+The two bounds in this subsection are finite systems of inequalities between rational combinations of values of $\pi$, $\exp$, $\sin$ and $\cosh$. The program \texttt{rectangle\_front\_bounds.py} checks them in integer arithmetic. It encloses every transcendental value in an interval with endpoints in $10^{-48}\Z$, from Machin's formula for $\pi$ and Taylor polynomials with bounds for the remainders, and rounds every operation outward.
+
+\begin{proposition}[computer-assisted]\label{prop:lowcert}
+$\gamma>\frac{147}{250}=0.588$.
+\end{proposition}
+
+\begin{proof}
+Suppose that $\gamma\le\gamma_0:=\frac{147}{250}$. For odd $k$ let $A_k(s)=\int_0^1G(s,t)\sin(k\pi t)\,dt$ and $F_k(s)=\int_0^1\Delta G(s,t)\sin(k\pi t)\,dt$. By Proposition~\ref{prop:limit} the extension of $G$ by odd reflections across $t=0$ and $t=1$ has a bounded Laplacian, the reflected extension of $\Delta G$. Testing it with products of a function of $s$ and $\sin(k\pi t)$ gives $A_k''-k^2\pi^2A_k=F_k$ on $(0,1)$. So $A_k\in C^1([0,1])$ with a bounded second derivative. By the assumption $A_k=0$ on $[\gamma_0,1]$, and $A_k(\gamma_0)=A_k'(\gamma_0)=0$. Since $A_k(0)=\int_0^1t(1-t)\sin(k\pi t)\,dt=4/(k\pi)^3$, integration by parts yields
+\[
+ \int_0^{\gamma_0}F_k(s)\sinh(k\pi s)\,ds=\big[A_k'\sinh(k\pi s)-k\pi A_k\cosh(k\pi s)\big]_0^{\gamma_0}=\frac4{(k\pi)^2}.
+\]
+Let
+\[
+ w(s,t)=\sum_kc_k\sin(k\pi t)\frac{\sinh(k\pi s)}{\sinh(k\pi\gamma_0)},\qquad(c_1,c_3,c_5,c_7,c_9)=(1,-1.120,0.804,-0.608,0.316).
+\]
+Since $0\le\Delta G\le1$,
+\begin{equation}\label{eq:wtest}
+ \sum_k\frac{4c_k}{(k\pi)^2\sinh(k\pi\gamma_0)}=\int_0^{\gamma_0}\!\!\int_0^1\Delta G\;w\,dt\,ds\le\int_0^{\gamma_0}\!\!\int_0^1\max(w,0)\,dt\,ds .
+\end{equation}
+The program shows that the left-hand side of \eqref{eq:wtest} is at least $0.130667$ and that the right-hand side is at most $0.130374$, a contradiction. For the integral it uses the symmetry $t\mapsto1-t$ and a grid of $512\times512$ cells on $[0,\gamma_0]\times[0,\frac12]$. On a cell with sides $\delta_s$ and $\delta_t$, the function $w$ differs from its bilinear interpolation by at most $\frac18(\delta_s^2+\delta_t^2)\sum_k|c_k|(k\pi)^2$, because the sum bounds both pure second derivatives of $w$. The positive part of the interpolation is at most the interpolation of the positive parts at the nodes. So the trapezoidal sum of the positive parts, plus the interpolation error, bounds the integral from above.
+\end{proof}
+
+\begin{proposition}[computer-assisted]\label{prop:upcert}
+$\gamma\le0.699511799847$.
+\end{proposition}
+
+\begin{proof}
+The proof improves upper bounds for $G$ on the slices $s=i\delta$, $0\le i\le9$, $\delta=\frac2{25}$, by two operations. The first is \eqref{eq:cap}. The second uses $\Delta G\ge0$. If $G(s\pm\delta,\cdot)\le\zeta_\pm$ on $[0,1]$, then $G(s,\cdot)$ is at most the value on the middle slice of the harmonic function on $(s-\delta,s+\delta)\times(0,1)$ with boundary values $\zeta_\pm$ on the vertical sides and $0$ on the horizontal sides:
+\begin{equation}\label{eq:harm}
+ G(s,t)\le\sum_{k\ge1}\frac{\widehat\zeta_{-}(k)+\widehat\zeta_{+}(k)}{2\cosh(k\pi\delta)}\sin(k\pi t),\qquad\widehat\zeta(k)=2\int_0^1\zeta(t)\sin(k\pi t)\,dt .
+\end{equation}
+For continuous $\zeta_\pm$ that vanish at $0$ and $1$ this is the maximum principle. We use step functions $\zeta_\pm$. They are limits in $L^1$ of continuous functions that vanish at $0$ and $1$ and still bound $G(s\pm\delta,\cdot)$, and the right-hand side of \eqref{eq:harm} is continuous in $L^1$.
+
+The step functions are symmetric about $t=\frac12$, nondecreasing on $[0,\frac12]$, and constant on $512$ intervals of equal length there. For such data the harmonic function $\Theta$ in \eqref{eq:harm} is nondecreasing in $t$ on $[0,\frac12]$. Indeed, for $t_0\le\frac12$ compare $\Theta(s,t)$ with $\Theta(s,2t_0-t)$ on $0\le t\le t_0$. They agree at $t=t_0$, the second is at least the first at $t=0$, and on the vertical sides $2t_0-t$ is at least as close to $\frac12$ as $t$ is. So the value at the right end of an interval bounds $G$ on the whole interval. A step of height $1$ on $[t_{j-1},t_j]$ and its mirror image contribute
+\[
+ \sum_{k\ \mathrm{odd}}\frac{2\,(\cos k\pi t_{j-1}-\cos k\pi t_j)}{k\pi\cosh(k\pi\delta)}\,\sin(k\pi t)
+\]
+to the sum in \eqref{eq:harm}. The program sums over $k\le95$ and adds $4e^{-97\pi\delta}/(1-e^{-2\pi\delta})$ for the other $k$, which is enough because all bounds are at most $1$.
+
+It starts with $G(0,t)=t(1-t)$, with $G=0$ at $s=9\delta=0.72>1/\sqrt2$, and with the bounds from \eqref{eq:cap} on the other slices. Then it performs $32$ rounds. In each round \eqref{eq:harm} is applied on all slices $1\le i\le8$, then \eqref{eq:cap} from each slice to the next, and the smaller of the old and the new bound is kept. All bounds are rounded up to multiples of $10^{-12}$, with an allowance for the rounded coefficients. At the end, with $A$ the largest bound on the slice $s=2\delta$, the last inequality in \eqref{eq:cap} gives $\gamma\le2\delta+\sqrt{2A}\le0.699511799847$.
+\end{proof}
+
+This completes the proof of Theorem~\ref{thm:gamma}.
+
+\section{The corner law}\label{sec:corner}
+
+For $1\le s\le L$ put
+\[
+ \alpha_L(s)=\frac{u_L(s,s)}{s^2},\qquad E_L(s)=\frac1{s^2}\max_{0\le x,y\le s}\big|u_L(x,y)-\alpha_L(s)\,xy\big| .
+\]
+By Lemma~\ref{lem:crude}, $|u_L|\le Ls$ on $[0,s]^2$. Therefore
+\begin{equation}\label{eq:trivial}
+ |\alpha_L(s)|\le\frac Ls,\qquad E_L(s)\le\frac{2L}s .
+\end{equation}
+
+\subsection{The remainder is quadratic on every scale}
+
+\begin{lemma}\label{lem:E}
+There is a constant $C_0$ with $E_L(s)\le C_0$ for all $1\le s\le L$.
+\end{lemma}
+
+\begin{proof}
+We first show that there are $s_0$ and $C$ with $E_L(s)\le C$ whenever $s_0\le s\le L$. Suppose not. Then there are pairs $s_j\le L_j$ with $s_j\to\infty$ and $E_{L_j}(s_j)\to\infty$. Let $S_j\in\{s_j,\dots,L_j\}$ maximize $E_{L_j}$ on this set, and put $E^*_j=E_{L_j}(S_j)$. So $E^*_j\to\infty$, $S_j\to\infty$, and $L_j/S_j\ge E^*_j/2\to\infty$ by \eqref{eq:trivial}. We drop the index $j$.
+
+For integers $S\le r\le w\le\min(2r,L)$ the inequality $E_L(w)\le E^*$, applied at the point $(r,r)$, gives $|\alpha_L(r)-\alpha_L(w)|\le E^*w^2/r^2\le4E^*$. Hence $|\alpha_L(w)-\alpha_L(S)|\le4E^*(2+\log_2(w/S))$ for $S\le w\le L$, and on $[0,w]^2$
+\begin{equation}\label{eq:growth}
+ |u_L(x,y)-\alpha_L(S)xy|\le E^*w^2+4E^*\big(2+\log_2(w/S)\big)w^2 .
+\end{equation}
+Extend $u_L$ to $\{-L,\dots,L\}^2$ as an odd function of $x$ and of $y$. Its Laplacian is $\pm e_L$ at a reflected site and $0$ on the two axes, so it has modulus at most $3$. Consider
+\[
+ v_S(z)=\frac{u_L(Sz)-\alpha_L(S)S^2z_1z_2}{S^2E^*},\qquad z\in S^{-1}\Z^2,\ |z_1|,|z_2|\le L/S .
+\]
+By \eqref{eq:growth} with $w=\lceil St\rceil$, $|v_S|\le Ct^2(1+\log t)$ on $[-t,t]^2$ for $1\le t\le L/S$. Since $xy$ is harmonic on $\Z^2$, the Laplacian of $v_S$ on the lattice $S^{-1}\Z^2$, with the factor $S^2$, is bounded by $3/E^*\to0$. By~\cite[Proposition~2.3]{PS13} and a diagonal extraction, a subsequence converges locally uniformly on $\R^2$ to a continuous function $v$. Summation by parts against test functions shows that $v$ is harmonic. It satisfies $|v(z)|\le Ct^2(1+\log t)$ on $[-t,t]^2$, so its third derivatives vanish, and $v$ is a polynomial of degree at most two. It is odd in each coordinate, so $v(z)=cz_1z_2$. But $v_S(1,1)=0$ by the definition of $\alpha_L(S)$, so $c=0$, whereas $\max_{[0,1]^2}|v_S|=1$ by the definition of $E^*$. This is a contradiction.
+
+Now let $1\le s<s_0$. If $L<s_0$, then $E_L(s)\le2s_0$ by \eqref{eq:trivial}. If $L\ge s_0$, then $|u_L-\alpha_L(s_0)xy|\le Cs_0^2$ on $[0,s]^2$. At $(s,s)$ this gives $|\alpha_L(s)-\alpha_L(s_0)|\le Cs_0^2$, and $E_L(s)\le2Cs_0^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:side}
+There is a constant $C_1$ such that, for all $L\ge2$ and all $x,y\in\{1,\dots,L\}$ with $s=\max(x,y)$,
+\begin{equation}\label{eq:side}
+ |u_L(x,y)-\alpha_L(s)\,xy|\le C_1\,xy .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By symmetry let $x=s$ and $1\le y<s$. Let $v=u_L-\alpha_L(s)xy$ on $R=\{0,\dots,2s\}\times\{0,\dots,s\}$, where $u_L$ is extended as an odd function across $x=L$ if $2s>L$. We claim that $|v|\le Ks^2$ on $R$ with $K=\max(12C_0,5)$. If $2s\le L$, Lemma~\ref{lem:E} at the scale $2s$ gives $|\alpha_L(s)-\alpha_L(2s)|\le4C_0$ and $|v|\le4C_0s^2+4C_0\cdot2s^2$. If $2s>L$, then $|u_L|\le L^2/4\le s^2$ and $|\alpha_L(s)|\le2$, so $|v|\le s^2+2\cdot2s^2$.
+
+Consider $\Pi(x',y')=K\big((x'-s)^2-2y'^2+5sy'\big)$ on $R$. For $0\le y'\le s$ we have $5sy'-2y'^2\ge0$, with the value $3s^2$ at $y'=s$. So $\Pi\ge0$ for $y'=0$, where $v=0$, and $\Pi\ge Ks^2$ on the other three sides. Inside $R$ we have $\Delta\Pi=-2K\le-10$ and $|\Delta v|\le3$, also on the reflection line. By the maximum principle $|v|\le\Pi$ on $R$. At $(s,y)$ this gives $|v|\le K(5sy-2y^2)\le5K\,sy$.
+\end{proof}
+
+\subsection{Comparing two squares}
+
+\begin{lemma}\label{lem:scales}
+Let $C_2=C_1+1$. For all $2\le m\le L$ and $0\le x,y\le m$,
+\begin{equation}\label{eq:twosquares}
+ |u_L(x,y)-u_m(x,y)-\alpha_L(m)\,xy|\le C_2\,xy .
+\end{equation}
+In particular $|\alpha_L(s)-\alpha_L(m)-\alpha_m(s)|\le C_2$ for $1\le s\le m\le L$, with $\alpha_1(1)=0$.
+\end{lemma}
+
+\begin{proof}
+Let $k_-=\lfloor\alpha_L(m)-C_1\rfloor$ and $k_+=\lceil\alpha_L(m)+C_1\rceil$. By \eqref{eq:side} with $s=m$, $k_-xy\le u_L\le k_+xy$ on the two far sides $x=m$ and $y=m$ of $[0,m]^2$, and $u_m=0$ there. On the near sides all functions vanish. On $\Lam_m$ the Laplacians $e_L$ and $e_m$ of $u_L$ and $u_m$ are burnable and at most $3$, and an integer multiple of $xy$ does not change them. So Lemma~\ref{lem:comp} gives $u_m+k_-xy\le u_L\le u_m+k_+xy$ on $\Lam_m$, which is \eqref{eq:twosquares}. For the second statement take $x=y=s$. For $s=m$ it is trivial.
+\end{proof}
+
+This is the step in which integrality is used: the comparison principle for integer functions needs the integers $k_\pm$, and rounding $\alpha_L(m)$ costs at most one multiple of $xy$.
+
+\begin{proposition}\label{prop:U}
+Let $U$ be the scaling limit on the unit square, and let $\alpha(r)=U(r,r)/r^2$ for $0<r\le1$. There is a constant $\kappa\ge0$ with $|\alpha(r)-\kappa\log r|\le C_2$ for $0<r\le1$, and
+\begin{equation}\label{eq:Uk}
+ |U(x,y)-\kappa\,xy\log\max(x,y)|\le(C_1+C_2)\,xy\qquad(0<x,y\le1).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:limit} with $\ell=1$, $\alpha_L(s)\to\alpha(r)$ if $L\to\infty$ and $s/L\to r\in(0,1]$. Let $0<r,t\le1$. Lemma~\ref{lem:scales} with $m/L\to r$ and $s/m\to t$ gives $|\alpha(rt)-\alpha(r)-\alpha(t)|\le C_2$. So $\Upsilon(v)=-\alpha(e^{-v})$, $v\ge0$, is a continuous nonnegative function with $|\Upsilon(v+w)-\Upsilon(v)-\Upsilon(w)|\le C_2$. We repeat Hyers' argument~\cite{Hye41}. Since $|2^{-j-1}\Upsilon(2^{j+1}v)-2^{-j}\Upsilon(2^jv)|\le2^{-j-1}C_2$, the limit $\Upsilon_\infty(v)=\lim_j2^{-j}\Upsilon(2^jv)$ exists and $|\Upsilon_\infty-\Upsilon|\le C_2$. The function $\Upsilon_\infty$ is additive and bounded on bounded intervals, so $\Upsilon_\infty(v)=\kappa v$ with $\kappa\ge0$. This is the first claim. In the limit \eqref{eq:side} becomes $|U(x,y)-\alpha(R)xy|\le C_1xy$ with $R=\max(x,y)$, and \eqref{eq:Uk} follows.
+\end{proof}
+
+This proves \eqref{eq:Ucorner}. In Section~\ref{sec:heights} we show that $\kappa>4/\pi$, by an argument that uses only Propositions~\ref{prop:limit} and~\ref{prop:U} and the exclusion of constant means at the corner. In particular $\kappa>0$.
+
+\subsection{Proof of Theorem~\ref{thm:corner}}
+
+\begin{proof}[Proof of part (a)]
+By \eqref{eq:side} it is enough to show that $-\alpha_L(s)/\log(L/s)\to\kappa$ as $L/s\to\infty$, uniformly in $s\ge1$. Fix an integer $K\ge2$. By Proposition~\ref{prop:limit} there is $l_0\ge K$ such that $|\alpha_l(\lfloor l/K\rfloor)-\alpha(1/K)|\le1$ for all $l\ge l_0$. Given $s\le L$, let $L_i=\lfloor L/K^i\rfloor$, so $L_{i+1}=\lfloor L_i/K\rfloor$, and let $j$ be the first index with $L_j<\max(l_0,Ks)$. For $i<j$ we have $L_i\ge l_0$ and $L_{i+1}\ge s$. Lemma~\ref{lem:scales} for the squares of sides $L_i$ and $L_{i+1}$ gives
+\[
+ |\alpha_{L_i}(s)-\alpha(1/K)-\alpha_{L_{i+1}}(s)|\le C_2+1 .
+\]
+Moreover $L_j\ge s$ and $L_j/s\le l_0$, so $|\alpha_{L_j}(s)|\le l_0$ by \eqref{eq:trivial}. Since $s\le L/K^j<l_0s+1$, we have $|j\log K-\log(L/s)|\le\log(l_0+1)$. Together,
+\[
+ |\alpha_L(s)-j\,\alpha(1/K)|\le j(C_2+1)+l_0,\qquad \Big|\frac{\alpha(1/K)}{\log K}+\kappa\Big|\le\frac{C_2}{\log K},
+\]
+where the second estimate is Proposition~\ref{prop:U}. Divide the first one by $\log(L/s)$ and let $L/s\to\infty$. This gives
+\[
+ \limsup_{L/s\to\infty}\Big|\frac{\alpha_L(s)}{\log(L/s)}+\kappa\Big|\le\frac{2C_2+1}{\log K},
+\]
+and $K$ is arbitrary.
+\end{proof}
+
+\begin{proof}[Proof of part (b)]
+By definition $T_n=-u_{n+1}(1,1)$. A single site has the sandpile group $\Z/4\Z$ with identity $0$, so $T_1=0$. For $L\ge2$ we claim that
+\begin{equation}\label{eq:consecutive}
+ u_L-xy\le u_{L+1}\le u_L\qquad\text{on }\Lam_L .
+\end{equation}
+All three functions vanish on the near sides of $[0,L]^2$. On the far side $x=L$ we have $u_L=0$. By Lemma~\ref{lem:crude}, $u_{L+1}(L,y)\le0$ and $u_{L+1}(L,y)\ge y(y-L-1)\ge-Ly$ for $1\le y\le L$. The side $y=L$ is symmetric. Lemma~\ref{lem:comp} gives \eqref{eq:consecutive}. At $(1,1)$ it says that $T_L-T_{L-1}\in\{0,1\}$.
+
+Part (a) with $i=j=1$ gives $T_n/\log n\to\kappa$. Since $\kappa>0$ and the increments are $0$ or $1$, every $k$ is attained, and $n_k\to\infty$. From $k/\log n_k\to\kappa$ we get $n_k^{1/k}=\exp(\frac1k\log n_k)\to e^{1/\kappa}$.
+\end{proof}
+
+\begin{proof}[Proof of part (c)]
+On $\Lam_L$ both $e_L$ and $e_V$ are burnable and at most $3$. The functions $u_V$ and $u_L$ vanish on the sides $x=0$, $y=0$ and $y=L$ of $[0,L]^2$. For $x=L$ and $1\le y\le L-1$, Lemma~\ref{lem:crude} gives $0\ge u_V(L,y)\ge y(y-L)\ge-Ly$, and $u_L(L,y)=0$. So $u_L-xy\le u_V\le u_L$ on the boundary, and Lemma~\ref{lem:comp} gives the same on $\Lam_L$. Division by $xy\log(L/\max(x,y))$ shows that (a) holds for $u_V$ with the same $\kappa$, and at $(1,1)$ the counts differ by at most one. A rectangle whose shorter exterior side is $L$ is, up to a reflection in the diagonal and a translation, a set $V$ as in (c).
+\end{proof}
+
+\section{Mean heights near a corner}\label{sec:heights}
+
+\subsection{Constant mean height}
+
+\begin{lemma}\label{lem:rigid}
+Let $\Omega\subset\R^2$ be open and connected, and let $v$ be a sandpile solution in $\Omega$ with $\Delta v=c$ for a constant $c$. Then $v$ is a quadratic polynomial.
+\end{lemma}
+
+\begin{proof}
+The function $v-\frac c4|z|^2$ is harmonic, so $v$ is smooth, and $D^2v=M(a,b,c)$ with $a=v_{xx}-v_{yy}$ and $b=2v_{xy}$. By Definition~\ref{def:sol}, Theorem~\ref{thm:LPS} and the continuity of $c_*$ we have $c_*(a,b)=c$ on $\Omega$. The function $a-ib$ is holomorphic, because it is twice the second complex derivative of a holomorphic function with real part $v-\frac c4|z|^2$. If it were not constant, its image would be open, and the level set $\{c_*=c\}$ would have an interior point, against Lemma~\ref{lem:levelset}. So $D^2v$ is constant.
+\end{proof}
+
+\begin{lemma}\label{lem:cornerlimit}
+Let $R_j\to\infty$ and $L_j>R_j$. Along a subsequence, $e_{L_j}([R_j\,\cdot\,])$ converges weakly-$*$ in $L^\infty((0,1)^2)$ to a function $f_0$ with $2\le f_0\le3$, and $f_0$ is not constant.
+\end{lemma}
+
+\begin{proof}
+Let $k_j$ be an integer nearest to $\alpha_{L_j}(R_j)$ and let $w_j=u_{L_j}-k_jxy$. Then $\Delta w_j=e_{L_j}$ is burnable and at most $3$ on $\Lam_{R_j}$. By Lemma~\ref{lem:E}, $|w_j|\le(C_0+1)R_j^2$ on $[0,R_j]^2$. Lemma~\ref{lem:limit} applies in $\Omega=(0,1)^2$. Along a subsequence $R_j^{-2}w_j([R_j\,\cdot\,])$ converges locally uniformly to a sandpile solution $v$, and the heights converge to $f_0=\Delta v\in[2,3]$.
+
+We bound $w_j$ near the axes. Let $x,y\ge1$ and $s=\max(x,y)\le R_j$. By Lemmas~\ref{lem:side} and~\ref{lem:scales} and by \eqref{eq:trivial},
+\[
+ |w_j(x,y)|\le\big(C_1+|\alpha_{L_j}(s)-\alpha_{L_j}(R_j)|+1\big)xy\le\Big(C_1+C_2+1+\frac{R_j}s\Big)xy\le C\,R_j\min(x,y).
+\]
+So $|v(x,y)|\le C\min(x,y)$, and $v$ extends continuously by zero to the two axes. If $f_0$ were a constant $c$, then $v$ would be a quadratic polynomial by Lemma~\ref{lem:rigid}. A quadratic polynomial that vanishes on both axes is a multiple of $xy$. Then $c=\Delta v=0$, but $c\ge2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:heights}\textup{(b)} and \textup{(c)}]
+(b) If the claim fails, there are $R_j\to\infty$ and $L_j>R_j$ such that the mean of $e_{L_j}$ over $\{1,\dots,R_j\}^2$ lies outside $[2+\frac1j,3-\frac1j]$. Along the subsequence of Lemma~\ref{lem:cornerlimit} these means converge to $\int_{(0,1)^2}f_0$, which is therefore $2$ or $3$. Since $2\le f_0\le3$, $f_0$ is constant almost everywhere, a contradiction.
+
+(c) If the claim fails, then for every $j$ it fails for $N=2^j$, $\eps=\frac1j$ and $R_0=4^j$. So there are $L_j>R_j\ge4^j$ for which the means of $e_{L_j}$ over the $4^j$ sets $\{z:z/R_j\in Q\}$, with $Q$ of side $2^{-j}$, lie in an interval of length $\frac1j$. Let $Q'\subset(0,1]^2$ be a half-open dyadic square. For large $j$ it is a disjoint union of squares $Q$ of side $2^{-j}$, so the mean of $e_{L_j}$ over $\{z:z/R_j\in Q'\}$ differs by at most $\frac1j$ from the mean over $\{1,\dots,R_j\}^2$. In the limit of Lemma~\ref{lem:cornerlimit} the mean of $f_0$ over every dyadic square $Q'$ equals its mean over $(0,1)^2$. By Lebesgue's differentiation theorem $f_0$ is constant almost everywhere, a contradiction.
+\end{proof}
+
+\subsection{Projection onto \texorpdfstring{$\sin2\theta$}{sin 2 theta}}
+Let $f=\Delta U$ on $(0,1)^2$. For $t<0$ and $r=e^t$ put, in polar coordinates,
+\[
+ \Phi(t)=\frac1{r^2}\int_0^{\pi/2}U(r,\theta)\sin2\theta\,d\theta,\qquad g(t)=\int_0^{\pi/2}f(r,\theta)\sin2\theta\,d\theta .
+\]
+Since $2\le f\le3$ and $\int_0^{\pi/2}\sin2\theta\,d\theta=1$, $2\le g\le3$.
+
+\begin{lemma}\label{lem:ode}
+One has $\Phi\in C^1((-\infty,0))$, $\Phi''+4\Phi'=g$ in the sense of distributions, $\Phi(t)=\frac{\pi\kappa}8t+O(1)$ as $t\to-\infty$, and $\frac12\le\Phi'\le\frac34$.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:limit} the odd extension of $U$ across the two axes has the odd extension of $f$ as its Laplacian in the unit disk. The function $\sin2\theta$ is odd in both coordinates as well. Test the extension with products of $\sin2\theta$ and radial functions supported away from the origin. Since $\partial_\theta^2\sin2\theta=-4\sin2\theta$, the function $\phi(r)=r^2\Phi(\log r)$ satisfies $\phi''+\phi'/r-4\phi/r^2=g(\log r)$. With $r\partial_r=\partial_t$ this is $e^{2t}(\Phi''+4\Phi')=r^2g$. So $\Phi''+4\Phi'=g$, and $\Phi\in C^1$.
+
+By \eqref{eq:Uk} and $xy=\frac12r^2\sin2\theta$, $\log\max(x,y)=t+O(1)$, we get
+\[
+ \Phi(t)=\frac{\kappa t}2\int_0^{\pi/2}\sin^22\theta\,d\theta+O(1)=\frac{\pi\kappa}8t+O(1).
+\]
+Let $\Phi_1(t)=\int_{-\infty}^te^{-4(t-v)}g(v)\,dv\in[\frac12,\frac34]$. The function $\Phi'-\Phi_1$ solves $\psi'+4\psi=0$, so $\Phi'(t)=\Phi_1(t)+ce^{-4t}$ for a constant $c$. If $c\ne0$, then $|\Phi(t)|$ grows at least like a multiple of $e^{4|t|}$ as $t\to-\infty$, which contradicts the linear growth of $\Phi$. So $\Phi'=\Phi_1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:heights}\textup{(a)}]
+Let $t_0=\log r_0$ and $t=\log r$. By Lemma~\ref{lem:ode},
+\[
+ \int_r^{r_0}\!\!\int_0^{\pi/2}f(s,\theta)\sin2\theta\,d\theta\,\frac{ds}s=\int_t^{t_0}g(v)\,dv=\big[\Phi'+4\Phi\big]_t^{t_0}=\frac{\pi\kappa}2\log\frac{r_0}r+O(1).\qedhere
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:angular}
+$\frac4\pi<\kappa<\frac6\pi$.
+\end{proposition}
+
+\begin{proof}
+Since $2\le g\le3$, Theorem~\ref{thm:heights}(a) gives $2\le\pi\kappa/2\le3$. For the strict inequalities let $\delta$ be as in Theorem~\ref{thm:heights}(b), and let $0<r<1$. By weak-$*$ convergence of $e_L([L\,\cdot\,])$ to $f$,
+\[
+ \int_{(0,r)^2}(f-2)\ge\delta r^2,\qquad\int_{(0,r)^2}(3-f)\ge\delta r^2 .
+\]
+Both integrands lie in $[0,1]$. Let $\xi=\delta/4<1$. The part of $(0,r)^2$ where $x\le\xi r$ or $y\le\xi r$ has area at most $2\xi r^2=\frac12\delta r^2$. So both integrals over $Q_r=(\xi r,r)^2$ are at least $\frac12\delta r^2$. On $Q_r$ we have $\sin2\theta=2xy/|z|^2\ge\xi^2$ and $|z|^2\le2r^2$. Since $d\theta\,\frac{ds}s$ is the area measure divided by $|z|^2$, the integrals of $(f-2)\sin2\theta$ and of $(3-f)\sin2\theta$ with respect to $d\theta\,\frac{ds}s$ over $Q_r$ are at least $\xi^2\delta/4$.
+
+The square $Q_r$ lies in the annulus $\xi r<|z|<\sqrt2\,r$. For $r=r_1\varrho^i$, $i\ge0$, with fixed $r_1<1/\sqrt2$ and $\varrho<\xi/\sqrt2$, these annuli are disjoint. So the integrals of $g-2$ and $3-g$ over $(t,t_0)$ are bounded below by a positive multiple of $|t|$ for large $|t|$, and Theorem~\ref{thm:heights}(a) gives $2<\pi\kappa/2<3$.
+\end{proof}
+
+The left inequality is the lower bound by hand in Theorem~\ref{thm:kappa}. It also shows that $\kappa>0$, which was used in Theorem~\ref{thm:corner}(b).
+
+\section{Bounds for \texorpdfstring{$\kappa$}{kappa} and for the mean height of the square}\label{sec:bounds}
+
+\subsection{Test functions}
+
+\begin{lemma}\label{lem:test}
+Let $k\in\R$ and let $W$ be a continuous function on $[0,1]^2$ that vanishes on the two axes, satisfies $|W|\le Cxy$ on the sides $x=1$ and $y=1$, and has $W(r,r)=kr^2\log r+O(r^2)$ as $r\downarrow0$. If $W$ is a supersolution in $(0,1)^2$, then $\kappa\ge k$. If $W$ is a subsolution in $(0,1)^2$, then $\kappa\le k$.
+\end{lemma}
+
+\begin{proof}
+Let $N\ge C$ be an integer. If $W$ is a supersolution, so is $W+Nxy$. It is nonnegative on the boundary, where $U=0$. By Lemma~\ref{lem:ccomp}, $U\le W+Nxy$. At $(r,r)$ this gives $\kappa\log r\le k\log r+O(1)$ by \eqref{eq:Uk}. Divide by $\log r<0$ and let $r\downarrow0$. For a subsolution use $W-Nxy\le U$.
+\end{proof}
+
+\subsection{The golden ratio}
+The upper bound by hand uses the following consequence of integrality.
+
+\begin{lemma}\label{lem:integer}
+Let $A\in\mathcal S$ and suppose that $A_{11}\ge i$ and $A_{22}\ge2-i$ for some integer $i$. Then $A\notin\Gi$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $A\in\Gi$. Then there are $\eps>0$ and $W\colon\Z^2\to\Z$ with $\Delta W\le3$ and $W(z)\ge\frac12z^t(A+2\eps I)z$. The function $W(z)-\frac12z^t(A+\eps I)z$ tends to infinity, so it has a minimum point $z_0$. There the second differences of $W$ in the two coordinate directions are at least $A_{11}+\eps>i$ and $A_{22}+\eps>2-i$. They are integers, so they are at least $i+1$ and $3-i$, and $\Delta W(z_0)\ge4$. This is a contradiction.
+\end{proof}
+
+Let $\varphi=(1+\sqrt5)/2$, so $\varphi^2=\varphi+1$. Define $\beta$ on $[0,1]$ by $\beta(0)=\beta'(0)=0$ and
+\begin{equation}\label{eq:beta}
+ \beta''(t)=2\quad(0\le t\le1/\varphi),\qquad\beta''(t)=2-\varphi^2+\frac\varphi t\quad(1/\varphi\le t\le1).
+\end{equation}
+The two formulas agree at $t=1/\varphi$, and $\beta''(1)=1$. For $0<y\le x$ put
+\begin{equation}\label{eq:W0}
+ W_0(x,y)=\varphi\,xy\log x+x^2\beta(y/x),
+\end{equation}
+and extend $W_0$ by $W_0(y,x)=W_0(x,y)$ and by $0$ to the axes.
+
+\begin{lemma}\label{lem:golden}
+$W_0$ is of class $C^2$ in $(0,\infty)^2$, and at every point there is an integer $i$ with $\partial_x^2W_0\ge i$ and $\partial_y^2W_0\ge2-i$. For $0<y\le x$ and $t=y/x$ one has $\partial_x^2W_0\le\varphi t$. Moreover $\beta'(1)=1+\varphi\log\varphi$ and $\varphi+2\beta(1)=2\beta'(1)$.
+\end{lemma}
+
+\begin{proof}
+For $0<y\le x$ and $t=y/x$ a computation gives
+\[
+ \partial_y^2W_0=\beta''(t),\qquad\partial_x^2W_0=P(t):=\varphi t+2\beta(t)-2t\beta'(t)+t^2\beta''(t).
+\]
+We have $P(0)=0$ and $P'=\varphi+t^2\beta'''$ away from $t=1/\varphi$. For $t\le1/\varphi$ this gives $P=\varphi t\in[0,1]$, and $\beta''=2$, so $i=0$ is possible. For $t\ge1/\varphi$ we have $\beta'''=-\varphi/t^2$, so $P=1\le\varphi t$, and $\beta''\ge\beta''(1)=1$, so $i=1$ is possible. In the other half of the quadrant the two derivatives are interchanged.
+
+From $P(1)=1=\beta''(1)$ we get $\varphi+2\beta(1)-2\beta'(1)=0$. On the diagonal $\partial_xW_0-\partial_yW_0=x(\varphi+2\beta(1)-2\beta'(1))=0$ for the function \eqref{eq:W0}, so the symmetric extension is of class $C^1$. The pure second derivatives of \eqref{eq:W0} are both $1$ on the diagonal, and the mixed derivative of the extension is symmetric. So the extension is of class $C^2$. Finally
+\[
+ \beta'(1)=\frac2\varphi+(2-\varphi^2)\Big(1-\frac1\varphi\Big)+\varphi\log\varphi=\frac2\varphi-\frac1{\varphi^3}+\varphi\log\varphi=1+\varphi\log\varphi. \qedhere
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:golden}
+$\kappa\le\varphi$.
+\end{proposition}
+
+\begin{proof}
+By Lemmas~\ref{lem:integer} and~\ref{lem:golden}, $W_0$ is a subsolution. Since $0\le\beta(t)\le t^2$, it is continuous on $[0,1]^2$, and on the side $x=1$ it is $\beta(y)\le y$. On the diagonal $W_0(r,r)=\varphi r^2\log r+\beta(1)r^2$. Apply Lemma~\ref{lem:test}.
+\end{proof}
+
+\subsection{The mean height of the square}\label{ss:mean}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mean}]
+By Proposition~\ref{prop:limit} the mean height of $e_L$ converges to $\overline m=\int_{(0,1)^2}\Delta U$. Since $U\in C^1([0,1]^2)$ has a bounded Laplacian, $\overline m$ is the integral of the outward normal derivative of $U$ over the boundary of the square.
+
+\emph{Upper bound.} Let $Q=(0,\frac12)^2$, and for $(x,y)\in\overline Q$ let
+\[
+ W(x,y)=\tfrac14W_0(2x,2y)-\beta'(1)\,xy .
+\]
+For $0<y\le x\le\frac12$ this is $\varphi xy\log(2x)+x^2\beta(y/x)-\beta'(1)xy$. Subtracting a multiple of $xy$ does not change the pure second derivatives, so $W$ is a subsolution in $Q$ by Lemmas~\ref{lem:integer} and~\ref{lem:golden}. At $x=\frac12$ and $t=2y\in(0,1]$ we have
+\[
+ \frac{\partial_xW}y=\varphi-\beta'(1)+\chi(t),\qquad\chi(t)=\frac{2\beta(t)-t\beta'(t)}t,\qquad\chi'(t)=\frac{\varphi t-P(t)}{t^2}\ge0 .
+\]
+Here $P$ is the function in the proof of Lemma~\ref{lem:golden}. By that lemma, $\varphi-\beta'(1)+\chi(1)=\varphi+2\beta(1)-2\beta'(1)=0$. So $\partial_xW\le0$ on the side $x=\frac12$ of $Q$, and by symmetry $\partial_yW\le0$ on the side $y=\frac12$.
+
+We claim that $W\le U$ on $\overline Q$. Otherwise there is $\eps>0$ such that $W_\eps=W-\eps(x+y)$ exceeds $U$ somewhere on $\overline Q$. The function $W_\eps$ is a subsolution, so by Lemma~\ref{lem:ccomp} the maximum of $W_\eps-U$ over $\overline Q$ is attained at a point $z_0\in\partial Q$. On the axes $W_\eps\le0=U$. So $z_0$ lies on the side $x=\frac12$, say, with $y>0$. By the symmetry of $U$ about the line $x=\frac12$ and since $U\in C^1$, $\partial_xU(z_0)=0$. Hence $\partial_x(W_\eps-U)(z_0)\le-\eps$, and $W_\eps-U$ is larger at some points of $\overline Q$ close to $z_0$. This is a contradiction.
+
+On the bottom side $W=U=0$ and $W\le U$, so for $0<x\le\frac12$ the outward derivative satisfies
+\[
+ -\partial_yU(x,0)\le-\partial_yW(x,0)=\varphi x\log\frac1{2x}+\beta'(1)x .
+\]
+The integral of the right-hand side over $0<x<\frac12$ is $\frac\varphi{16}+\frac{\beta'(1)}8$. The boundary of the square consists of eight such half-sides. So $\overline m\le\frac\varphi2+\beta'(1)=1+\varphi\log\varphi+\frac\varphi2$, which is $2.5876\dots<2.589$.
+
+\emph{Lower bound.} Let $\Psi$ be the solution of $\Delta\Psi=2$ in the unit square with zero boundary values. Since $\Delta U\ge2$, $U\le\Psi\le0$. So the outward derivative of $U$ is at least that of $\Psi$ on the boundary. On the left side the outward derivative is $-\partial_x\Psi(0,y)$. The function $\Psi-x(x-1)$ is harmonic, vanishes for $x\in\{0,1\}$, and equals $x(1-x)=\sum_{k\text{ odd}}\frac8{(k\pi)^3}\sin(k\pi x)$ for $y\in\{0,1\}$. Hence
+\[
+ -\partial_x\Psi(0,y)=1-\frac8{\pi^2}\sum_{k\text{ odd}}\frac{\cosh(k\pi(y-\frac12))}{k^2\cosh(k\pi/2)}\le1-\frac8{\pi^2}\Big(\frac1{\cosh(\pi/2)}+\frac1{9\cosh(3\pi/2)}\Big)<0.676 .
+\]
+For the last inequality use $\pi<\frac{22}7$, $\cosh\frac{11}7<2.511$ and $\cosh\frac{33}7<56$.
+
+A second lower bound comes from a quadratic test function. Let $0<y_0<1$, let $s=\sqrt2\min(y_0,1-y_0)$ and
+\[
+ \Pi(x,y)=x^2+\tfrac12(y-y_0)^2-sx .
+\]
+Its Hessian is $M(1,0,3)$, and $c_*(1,0)=3$, so $\Pi$ is a supersolution. On the boundary of the unit square $\Pi\ge0$. This is clear for $x=0$. For $y\in\{0,1\}$ use $x^2+\frac12(y-y_0)^2\ge\sqrt2\,x|y-y_0|\ge sx$, and for $x=1$ use $s\le\frac1{\sqrt2}<1$. By Lemma~\ref{lem:ccomp}, $U\le\Pi$, with equality at $(0,y_0)$. So $-\partial_xU(0,y_0)\ge s$.
+
+The integral of the outward derivative of $\Psi$ over the boundary is $2$. The four sides contribute equally, and therefore
+\[
+ \overline m-2\ge4\int_0^1\max\big(\sqrt2\min(y,1-y)-0.676,0\big)\,dy=\frac4{\sqrt2}\Big(\frac1{\sqrt2}-0.676\Big)^2>\frac1{400} .\qedhere
+\]
+\end{proof}
+
+\subsection{Bounds for \texorpdfstring{$\kappa$}{kappa} with computer assistance}\label{ss:cert}
+In logarithmic polar coordinates the corner has a periodic structure: a function $kxy\log r+r^2\psi(k\log r,\theta)$ with $\psi$ of period $1$ in the first variable changes under $r\mapsto e^{1/k}r$ by the factor $e^{2/k}$ and the addition of $xy$, and $\Gamma$ is invariant under the latter. We use test functions of this form with a trigonometric polynomial $\psi$.
+
+\medskip
+\noindent\emph{The test functions.} Let $k,\tau>0$, $k_0=2\tau/\pi$ and $k_1=k-k_0$, and put $p=k\log r$. For finitely many pairs $(\nu,l)$ with $\nu\in\{2,6,10,\dots\}$, $l\in\{0,1,2,\dots\}$ and $(\nu,l)\ne(2,0)$ let $h_{\nu,l},h'_{\nu,l}$ be rational numbers. Let
+\begin{gather*}
+ \omega=2\pi lk,\qquad c_{\nu,l}=\frac{h_{\nu,l}-ih'_{\nu,l}}{4-\nu^2-\omega^2+4i\omega},\\
+ \psi(p,\theta)=\sum_{\nu,l}\Rea\big(c_{\nu,l}e^{2\pi ilp}\big)\sin\nu\theta,\\
+ W=\frac\tau2y^2+\frac{k_0}2\Ima(z^2\log z)+k_1xy\log r-\Big(\frac{3k_0}2+\frac{3k_1}4\Big)xy+r^2\psi(k\log r,\theta),
+\end{gather*}
+where $z=x+iy=re^{i\theta}$. The denominators do not vanish, since for $l=0$ we have $\nu\ne2$.
+
+\begin{lemma}\label{lem:Wform}
+$W$ satisfies the hypotheses on boundary values and on the diagonal in Lemma~\ref{lem:test}, and $W(x,y)=W(y,x)$. Then $D^2W=M(a,b,c)$ with
+\begin{align*}
+ c&=\tau+2k_1\sin2\theta+\sum_{\nu,l}\big(h_{\nu,l}\cos2\pi lp+h'_{\nu,l}\sin2\pi lp\big)\sin\nu\theta,\\
+ a&=2k_0\theta-\tau-k_1\sin2\theta\cos2\theta+\psi_1\cos2\theta-\psi_2\sin2\theta,\\
+ b&=2p+k_1\big(\cos^22\theta-\tfrac12\big)+\psi_1\sin2\theta+\psi_2\cos2\theta,
+\end{align*}
+where
+\[
+ \psi_1=\Rea\sum_{\nu,l}(\nu^2-\omega^2+2i\omega)c_{\nu,l}e^{2\pi ilp}\sin\nu\theta,\qquad
+ \psi_2=\Rea\sum_{\nu,l}2\nu(1+i\omega)c_{\nu,l}e^{2\pi ilp}\cos\nu\theta .
+\]
+\end{lemma}
+
+\begin{proof}
+We have $\Ima(z^2\log z)=2xy\log r+(x^2-y^2)\theta$ and $\frac{k_0\pi}2=\tau$. So the first two terms of $W$ add up to $k_0xy\log r+\frac{k_0}2\big(x^2\theta+y^2(\frac\pi2-\theta)\big)$. This is symmetric, vanishes on the axes, and is bounded by a multiple of $xy$ where $\max(x,y)=1$. Since $\nu$ is twice an odd integer, $\sin\nu\theta$ is symmetric about $\frac\pi4$ and is $O(\sin2\theta)$. The coefficient of $xy\log r$ is $k_0+k_1=k$, and the other terms are $O(r^2)$ on the diagonal.
+
+The function $z^2\log z$ is holomorphic with second derivative $2\log z+3$. For a holomorphic function $\Xi$ the traceless coordinates $(a,b)$ of $D^2\Ima\Xi$ are $(2\Ima\Xi'',2\Rea\Xi'')$. The terms of $W$ other than $r^2\psi$ therefore contribute
+\begin{align*}
+ a:&\quad-\tau+2k_0\theta-k_1\sin2\theta\cos2\theta,\\
+ b:&\quad k_0(2\log r+3)+2k_1\big(\log r+1-\tfrac12\sin^22\theta\big)-3k_0-\tfrac32k_1=2p+k_1\big(\cos^22\theta-\tfrac12\big),
+\end{align*}
+and to the Laplacian $\tau+2k_1\sin2\theta$. For the last term let $\partial_\theta$, $\partial_p$ denote partial derivatives of $\psi$. In the orthonormal polar frame the diagonal entries of $D^2(r^2\psi)$ are $(2+3k\partial_p+k^2\partial_p^2)\psi$ and $(2+k\partial_p+\partial_\theta^2)\psi$, and the off-diagonal entry is $(1+k\partial_p)\partial_\theta\psi$. So its trace is $(4+4k\partial_p+k^2\partial_p^2+\partial_\theta^2)\psi$, which is the sum in $c$ by the choice of $c_{\nu,l}$. The difference of the diagonal entries is $(2k\partial_p+k^2\partial_p^2-\partial_\theta^2)\psi=\psi_1$, and twice the off-diagonal entry is $\psi_2$. Rotation of the frame by $\theta$ rotates $(\psi_1,\psi_2)$ by $2\theta$.
+\end{proof}
+
+\medskip
+\noindent\emph{The inequalities.} By Theorem~\ref{thm:LPS} and \eqref{eq:cstar2}, $W$ is a supersolution if at every point
+\begin{equation}\label{eq:low}
+ c\le2\quad\text{or}\quad c+|(a,b)-z_C|\le2+h_C\ \text{ for some }C\in\mathcal B,
+\end{equation}
+and a subsolution if at every point
+\begin{equation}\label{eq:up}
+ c\ge2+\tfrac1{12}\quad\text{and}\quad c+|(a,b)-z_C|\ge2+h_C\ \text{ for all }C\in\mathcal B\text{ with }h_C>\tfrac1{12}.
+\end{equation}
+In \eqref{eq:up} the circles with $h_C\le\frac1{12}$ need no condition, because $c-2\ge\frac1{12}\ge h_C$. Up to translations by $2\Z^2$ the circles with radius larger than $\frac1{12}$ are
+\begin{equation}\label{eq:circles}
+\begin{gathered}
+ z_C=(1,0),\ h_C=1;\qquad z_C=(\tfrac14,1),(\tfrac74,1),\ h_C=\tfrac14;\\
+ z_C=(\tfrac19,\tfrac23),(\tfrac19,\tfrac43),(\tfrac{17}9,\tfrac23),(\tfrac{17}9,\tfrac43),\ h_C=\tfrac19 .
+\end{gathered}
+\end{equation}
+Indeed, the unit circles centred at $(1,2j)$, $j\in\Z$, form a chain between the lines $a=0$ and $a=2$. The circle in the gap between two of them and a line has curvature $4$ by Descartes' theorem. In the three gaps next to it the inscribed circles have curvatures $9$, $9$ and $12$. Every other circle is inscribed later, in a gap bounded by one of these circles or by a smaller one, and the inscribed circle has a larger curvature than the three sides of its gap. For the gaps next to a circle of curvature $9$, whose sides have the curvatures $(9,1,0)$, $(9,4,0)$ and $(9,4,1)$, the inscribed circles have the curvatures $16$, $25$ and $28$. So no other circle has radius larger than $\frac1{12}$. The centres follow from the tangencies.
+
+If $p$ increases by $1$, then $c$ and $a$ do not change and $b$ increases by $2$. The reflection $(x,y)\mapsto(y,x)$ changes the sign of $a$ only. The conditions \eqref{eq:low} and \eqref{eq:up} are invariant under both. So it suffices to check them for $0\le p\le1$ and $0\le\theta\le\frac\pi4$.
+
+\begin{proposition}[computer-assisted]\label{prop:kappacert}
+$1.475\le\kappa\le1.548$.
+\end{proposition}
+
+\begin{proof}
+The coefficients $h_{\nu,l},h'_{\nu,l}$ are listed in the files \texttt{data/corner\_modes\_lower.txt} and \texttt{data/corner\_modes\_upper.txt}, which accompany the paper. The first file has $k=1.475$ and $\tau=1.92$ and satisfies \eqref{eq:low} everywhere. The second has $k=1.548$ and $\tau=3.12$ and satisfies \eqref{eq:up} everywhere. The coefficients were found by a numerical search, which plays no role in the proof. By Lemmas~\ref{lem:test} and~\ref{lem:Wform} the two statements imply the two bounds.
+
+The inequalities are verified by the program \texttt{corner\_barrier\_certificate.py}. It works with integers, which count multiples of the unit $10^{-11}/36$, and with the enclosures of $\pi$ and of the trigonometric functions described in Section~\ref{ss:gammacert}. The rectangle $0\le p\le1$, $0\le\theta\le\frac\pi4$ is divided into $768\times256$ cells. At every node the program computes $c$, $a$ and $b$ with an error of at most $10^5$ units. To see this, note that it checks that there are at most $200$ pairs $(\nu,l)$, that $|k_1|<1+10^{-12}$, and that the absolute values of the real and imaginary parts of all coefficients of $c$ (the numbers $h_{\nu,l}$, $h'_{\nu,l}$), of $\psi_1$ and of $\psi_2$ have a sum below $100$. Every coefficient, sine and cosine is replaced by an integer number of units within two units of it, and every product is truncated with an error of at most one unit. Hence the sum over all modes in $c$, $\psi_1$ or $\psi_2$ is computed with an error below $2000$ units, and $c$, $a$, $b$ with errors below $10^4$ units.
+
+On a cell with sides $\delta_p$ and $\delta_\theta$ a function differs from the bilinear interpolation of its values at the four corners by at most $\frac18(\delta_p^2\mu_p+\delta_\theta^2\mu_\theta)$, where $\mu_p$ and $\mu_\theta$ bound its pure second derivatives. Such bounds follow from the absolute values of the coefficients: a mode of $c$ contributes with the factors $(2\pi l)^2$ and $\nu^2$, a mode of $a$ or $b$ with the factors $(2\pi l)^2$ and $(\nu+2)^2$, and the terms with $k_1$ outside $\psi$ add $8|k_1|$ to $\mu_\theta$ for each of $c$, $a$ and $b$. The other terms are linear in $p$ and $\theta$. Let $E_c$ and $E_z$ be the resulting total errors, including the error at the nodes, for $c$ and for each of $a$ and $b$ on a cell.
+
+For \eqref{eq:low} the program checks that $c+E_c\le2$ at all four corners, or that there is one circle $C$ in the list \eqref{eq:circles} or a translate of it with $c+|(a,b)-z_C|+E_c+2E_z\le2+h_C$ at all four corners. The norm is convex, so this inequality without the error terms extends from the corners to the bilinear interpolations, and the error terms account for the difference. For \eqref{eq:up} it checks $c-E_c\ge2+\frac1{12}$ at the corners. For every circle and every translate that could violate \eqref{eq:up} on the cell, it first uses the distance from $z_C$ to the rectangle that contains the values of $(a,b)$. If this is not enough, it replaces $|(a,b)-z_C|$ by a linear function $\langle(a,b)-z_C,\mathbf n\rangle$ with a fixed vector $|\mathbf n|\le1$ and checks $c+\langle(a,b)-z_C,\mathbf n\rangle\ge2+h_C+E_c+2E_z$ at the four corners. This inequality also extends to the interpolations.
+
+A cell that fails is divided into four equal cells, which are checked in the same way. In the first case $811$ of the $196608$ cells were divided, then $21$ of the smaller cells, and all cells passed after that. In the second case $10$ cells were divided, and all smaller cells passed.
+\end{proof}
+
+Propositions~\ref{prop:angular}, \ref{prop:golden} and~\ref{prop:kappacert} prove Theorem~\ref{thm:kappa}. Corollary~\ref{cor:dyadic} follows from Theorem~\ref{thm:corner}(b), since $\log(2^j-1)/j\to\log2$ and $1.475\log2>1.022$. The bounds by hand do not decide whether $\kappa\log2$ is larger than $1$.
+
+\section{A solution that repeats under dilation}\label{sec:periodic}
+
+Let $\lambda=e^{1/\kappa}$ and $F_\kappa(x,y)=\kappa\,xy\log\max(x,y)$ for $x,y>0$, with $F_\kappa=0$ on the axes. For a function $w$ on $[0,\infty)^2$, or on a square $[0,\rho]^2$, let
+\[
+ (\mathcal Dw)(z)=\lambda^{-2}w(\lambda z)-xy,\qquad z=(x,y).
+\]
+The relation \eqref{eq:dilate} says that $\mathcal D\cV=\cV$. We have $\mathcal DF_\kappa=F_\kappa$. The operator $\mathcal D$ preserves the order of functions, and it maps sandpile solutions to sandpile solutions, because $\dG$ is invariant under the addition of integer multiples of the Hessian of $xy$. We need two facts about sandpile solutions.
+
+\begin{lemma}\label{lem:stable}
+Let $v_j$ be sandpile solutions in an open set $\Omega$ that converge locally uniformly to $v$. Then $v$ is a sandpile solution in $\Omega$.
+\end{lemma}
+
+\begin{proof}
+Since $2\le c_*\le3$, $2\le\Delta v_j\le3$, and the same holds for $v$. Let $v$ be twice differentiable at $z_0$ with Hessian $H$, and let $P$ be its Taylor polynomial of degree two at $z_0$. If $H\in\Gi$, choose $\eps>0$ with $H+2\eps I\in\Gb$ and let $P_+=P+\eps|z-z_0|^2$, a supersolution. For small $r>0$ we have $v\le P_+-\frac\eps2r^2$ on the circle $|z-z_0|=r$, while $v(z_0)=P_+(z_0)$. For large $j$, $v_j-P_+$ is larger at $z_0$ than on this circle, against Lemma~\ref{lem:ccomp}. If $H\notin\Gb$, choose $\eps>0$ with $H-2\eps I\notin\Gb$. Then $P_-=P-\eps|z-z_0|^2$ is a subsolution, and for large $j$ the difference $P_--v_j$ is larger at $z_0$ than on a small circle, again against Lemma~\ref{lem:ccomp}.
+\end{proof}
+
+\begin{lemma}\label{lem:dirichlet}
+Let $Q=(0,\rho)^2$ and let $J$ be a continuous function on $\partial Q$. There is exactly one $v\in C(\overline Q)$ that is a sandpile solution in $Q$ and equals $J$ on $\partial Q$.
+\end{lemma}
+
+\begin{proof}
+Uniqueness is Lemma~\ref{lem:ccomp}. For existence extend $J$ to a continuous bounded function on $\R^2$. For $N\ge1$ let $Q_N=NQ\cap\Z^2$, and let $v_N$ be the pointwise minimum of all integer functions $w$ on $Q_N\cup\partial Q_N$ with $w(z)\ge N^2J(z/N)$ on $\partial Q_N$ and $\Delta w\le3$ on $Q_N$.
+
+We construct bounds for these functions. Fix $\eps>0$ and a point $z_0=(0,y_0)$ on the left side of $Q$. For an integer $K\ge1$ let
+\begin{align*}
+ P_+(x,y)&=J(z_0)+\eps+K(y-y_0)^2+Kx(2\rho-x),\\
+ P_-(x,y)&=J(z_0)-\eps-(K-1)(y-y_0)^2-Kx(2\rho-x).
+\end{align*}
+On $\partial Q$ the function $(y-y_0)^2+x(2\rho-x)$ vanishes only at $z_0$. By continuity of $J$ we can choose $K$ so large that $P_-\le J-\frac\eps2$ and $P_+\ge J+\frac\eps2$ on $\partial Q$. The quadratic parts of $P_\pm$ have integer coefficients. Replace the coefficients of the linear part of $N^2P_\pm(\cdot/N)$, and its constant term, by integers at distance at most one. This changes the function by $O(N)$ on $Q_N\cup\partial Q_N$. We obtain integer functions $w_\pm=N^2P_\pm(\cdot/N)+O(N)$ with $\Delta w_+=0$ and $\Delta w_-=2$. A site $z\in\partial Q_N$ may lie outside $N\overline Q$, but $z/N$ is within $1/N$ of $\partial Q$. Since $P_\pm$ and the extended $J$ are continuous, it follows that $P_-(z/N)\le J(z/N)-\frac\eps4$ and $P_+(z/N)\ge J(z/N)+\frac\eps4$ on $\partial Q_N$ for large $N$, and hence $w_-\le N^2J(\cdot/N)\le w_+$ there. So $w_+$ is one of the functions $w$ above. The constant $2$ is burnable, so $w_-\le w$ for all of them by Lemma~\ref{lem:comp}. Hence $v_N$ exists, $\Delta v_N\le3$ by the minimum rule, and $w_-\le v_N\le w_+$.
+
+The Laplacian of $v_N$ is burnable on $Q_N$. Indeed, if $F\subset Q_N$ were a forbidden set, then $v_N-1_F$ would have Laplacian $\Delta v_N(z)+4-\deg_F(z)\le3$ at $z\in F$ and at most $3$ elsewhere, against the minimality of $v_N$. By Lemma~\ref{lem:limit} a subsequence of $N^{-2}v_N([N\,\cdot\,])$ converges locally uniformly in $Q$ to a sandpile solution $v$. It satisfies $P_-\le v\le P_+$, so $v(z)$ has limit points only in $[J(z_0)-\eps,J(z_0)+\eps]$ as $z\to z_0$. Here $\eps$ is arbitrary, and by symmetry the same holds for boundary points on the other sides. So $v$ extends continuously to $\overline Q$ with $v=J$ on $\partial Q$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:periodic}]
+\emph{Existence.} Let $C=C_1+C_2$ be the constant in \eqref{eq:Uk}. For $j\ge1$ let $Q_j=(0,\lambda^j)^2$ and
+\[
+ W_j(z)=\lambda^{2j}U(\lambda^{-j}z)+j\,xy\qquad\text{on }\overline Q_j.
+\]
+This is a sandpile solution in $Q_j$. Since $\lambda^{2j}F_\kappa(\lambda^{-j}z)+jxy=F_\kappa(z)$, \eqref{eq:Uk} gives $|W_j-F_\kappa|\le Cxy$. The functions $W_j$ are locally bounded and have Laplacians in $[2,3]$, so they are locally equicontinuous in $(0,\infty)^2$. By Lemma~\ref{lem:stable} a subsequence converges locally uniformly to a sandpile solution $W$ in $(0,\infty)^2$ with $|W-F_\kappa|\le Cxy$. We extend $W$ by zero to the axes.
+
+For $i\in\Z$ the functions $\mathcal D^iW$ are sandpile solutions with $|\mathcal D^iW-F_\kappa|\le Cxy$, because $\mathcal DF_\kappa=F_\kappa$. So they are locally equicontinuous in $(0,\infty)^2$, and
+\[
+ W_*=\inf_{i\in\Z}\mathcal D^iW
+\]
+is continuous on $[0,\infty)^2$, with $|W_*-F_\kappa|\le Cxy$ and $\mathcal DW_*=W_*$. In general $W_*$ is not a sandpile solution. Let $\cV_j\in C(\overline Q_j)$ be the sandpile solution in $Q_j$ with $\cV_j=W_*$ on $\partial Q_j$ (Lemma~\ref{lem:dirichlet}). We compare it with each function $\mathcal D^iW$ by Lemma~\ref{lem:ccomp}. On $\partial Q_j$ we have $\cV_j=W_*\le\mathcal D^iW$, so $\cV_j\le\mathcal D^iW$ in $Q_j$ for every $i$, that is, $\cV_j\le W_*$. Let $N\ge2C$ be an integer. On $\partial Q_j$ we have $W-Nxy\le F_\kappa-Cxy\le W_*=\cV_j$, so $\cV_j\ge W-Nxy$ in $Q_j$.
+
+On $\partial Q_j$ we have $\cV_{j+1}\le W_*=\cV_j$, hence $\cV_{j+1}\le\cV_j$ on $Q_j$. The decreasing sequence $\cV_j$ is bounded below by $W-Nxy$. So it converges, locally uniformly in $(0,\infty)^2$ by equicontinuity, to a function $\cV$ with $|\cV-F_\kappa|\le(N+C)xy$. By Lemma~\ref{lem:stable}, $\cV$ is a sandpile solution, and it is continuous with value $0$ on the axes. The function $\mathcal D\cV_{j+1}$ is a sandpile solution in $Q_j$ with boundary values $\mathcal DW_*=W_*$. By uniqueness $\mathcal D\cV_{j+1}=\cV_j$. Let $j\to\infty$ to get $\mathcal D\cV=\cV$, which is \eqref{eq:dilate}.
+
+\emph{The height density.} Taking the Laplacian in \eqref{eq:dilate} gives $\Delta\cV(\lambda z)=\Delta\cV(z)$. The odd extension of $\cV$ across the axes has a locally bounded Laplacian in $\R^2\setminus\{0\}$, namely the odd extension of $\Delta\cV$. To see this near a point of an axis, take a small disk $D'$ about it and the solution $w$ of $\Delta w=\Delta\cV$ in $D'$, with $\Delta\cV$ extended as an odd function, whose values on $\partial D'$ are those of the odd extension of $\cV$. By uniqueness $w$ is odd, so it vanishes on the axis, and $w=\cV$ on the half disk by the maximum principle. As in Lemma~\ref{lem:ode}, the functions
+\[
+ \Phi_{\cV}(t)=e^{-2t}\int_0^{\pi/2}\cV(e^t,\theta)\sin2\theta\,d\theta,\qquad g_{\cV}(t)=\int_0^{\pi/2}\Delta\cV(e^t,\theta)\sin2\theta\,d\theta
+\]
+satisfy $\Phi_{\cV}''+4\Phi_{\cV}'=g_{\cV}$ on $\R$. By \eqref{eq:dilate},
+\[
+ \Phi_{\cV}(t+\log\lambda)=\Phi_{\cV}(t)+\frac12\int_0^{\pi/2}\sin^22\theta\,d\theta=\Phi_{\cV}(t)+\frac\pi8 .
+\]
+So $\Phi_{\cV}'$ has period $\log\lambda$, and the integral of $g_{\cV}$ over a period is $4\cdot\frac\pi8=\frac\pi2$.
+
+\emph{Uniqueness of the factor.} Let $b>1$ and let $\cV'$ be a continuous function on $[0,\infty)^2$ that vanishes on the axes, is a sandpile solution in $(0,\infty)^2$, satisfies $|\cV'|\le Cxy$ for $\max(x,y)=1$ with some integer $C$, and $\cV'(bz)=b^2(\cV'(z)+xy)$. Compare $\cV'\pm Cxy$ with $U$ on the unit square. By Lemma~\ref{lem:ccomp}, $|U-\cV'|\le Cxy$ there. The scaling relation gives $\cV'(b^{-i},b^{-i})=b^{-2i}(\cV'(1,1)-i)$ for $i\ge0$. By Proposition~\ref{prop:U} at $r=b^{-i}$, $-i=-i\kappa\log b+O(1)$ as $i\to\infty$. So $\kappa\log b=1$ and $b=\lambda$.
+\end{proof}
+
+We do not know whether $U$ itself has a limit profile of this kind; see Problem~\ref{it:profile} in Section~\ref{sec:open}.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{Values of the two constants.} Is there a formula for $\kappa$ or for $\gamma$? The function $G$ in Proposition~\ref{prop:gamma} solves a free boundary problem for the sandpile equation in the strip $0<t<1$, and near the free boundary we know neither the shape of $G$ nor the pattern of heights. In Section~\ref{sec:bounds} the coefficients of the test functions could be optimized further. This would narrow the interval for $\kappa$, but it would not produce its value.
+
+\item\label{it:profile} \emph{A limit profile for the square.} Do the functions $W_j$ in the proof of Theorem~\ref{thm:periodic}, which are rescalings of the potential $U$ of the square at its corner, converge as $j\to\infty$? A limit would satisfy \eqref{eq:dilate}. The proof replaces the limit by an infimum over all scales. If $\cV$ satisfies \eqref{eq:dilate}, then so does $\rho^{-2}\cV(\rho\,\cdot)$ for every $\rho>0$. Are there other solutions with zero values on the axes?
+
+\item \emph{Bounded error in the corner law.} Is $T_n=\kappa\log n+O(1)$? For the continuous potential $U$ the error is bounded, by \eqref{eq:Ucorner}. For the integer potentials the proof of Theorem~\ref{thm:corner}(a) uses the convergence $\alpha_l(\lfloor l/K\rfloor)\to\alpha(1/K)$, for which we have no rate.
+
+\item \emph{Short bands.} Let $n/(m+1)\to\vartheta<2\gamma$. Is $B(n,m)$ bounded as $m\to\infty$? The logarithm in Theorem~\ref{thm:front} comes from Lemma~\ref{lem:rigidity}, which uses only that $d_V$ is an integer function that is harmonic on the run of columns and vanishes on the long sides. It does not use that the heights outside the run are stable and burnable.
+
+\item \emph{Rate for the front.} Is $\sigma_m=\gamma m+O(1)$? For $m=7,15,31,63$ the front column is $5,10,21,43$.
+
+\item \emph{Heights in the ends of long rectangles.} The scaling limit of the identity on the square and the frequencies of the four heights in it are not known explicitly~\cite[Section~9, item~(3)]{LP17}. The same questions can be asked for the end parts of a long rectangle, which do not depend on the length of the rectangle. Is $U$ piecewise quadratic on a dense open set?
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Google Cloud provided part of the computational resources through its education credits program (credit 530550103).
+
+The AI agents mentioned in the declaration below ran inside the Brain framework~\cite{BrainFramework} and used Math Brain~\cite{MathBrainRepo}, a persistent memory shared by many Claude and Codex agents. The agents store claims, proofs, failed attempts and methods there, look up each other's results, divide the work and audit it. The store of Math Brain, its code and its records are not public. Math Brain is described in~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The programs that verify Propositions~\ref{prop:lowcert}, \ref{prop:upcert} and~\ref{prop:kappacert}, and the program that computed Figure~\ref{fig:id}, the values of $T_{2^j-1}$ for $j\le6$ and the front columns for $m\le63$, are in the directory \texttt{code/} accompanying this paper. The coefficients of the two test functions and the outputs of the verifying programs are in the directory \texttt{data/}. The verifying programs use only integer arithmetic from the Python standard library.
+The source of this paper is in the repository \url{https://github.com/yspennstate/corner-asymptotics-and-central-bands-of-the-sandpile-identity-on-rectangles}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is included in the funding statement above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems, as part of a broader research project on the use of AI to prove open problems. An agent running OpenAI's Codex (GPT-6.2) produced the corner law, the theorems on rectangles, the test functions and the two verifying programs. An agent running Anthropic's Claude checked the proofs and wrote separate programs for parts of the numerical bounds. Another agent running Claude wrote the text and simplified several proofs. No proof assistant was used. The argument rests on the work of others. The burning criterion is due to Dhar~\cite{Dha90} and Majumdar and Dhar~\cite{MD92}. The convergence of rescaled potentials and the comparison of their limits are due to Pegden and Smart~\cite{PS13}, and the description of the admissible Hessians by an Apollonian packing to Levine, Pegden and Smart~\cite{LPS16,LPS17}. The comparison principle for integer potentials is due to Kaiser~\cite{Kai26}. Le Borgne and Rossin~\cite{LBR00,LBR02} obtained the decomposition of long rectangles into two ends and a central band. The stability argument for additive functions is due to Hyers~\cite{Hye41}. The new steps are the theorems of Section~\ref{sec:intro}. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+\begin{thebibliography}{99}
+
+\bibitem{BTW87}
+P.~Bak, C.~Tang and K.~Wiesenfeld,
+\emph{Self-organized criticality: an explanation of the $1/f$ noise},
+Phys.\ Rev.\ Lett.\ \textbf{59} (1987), 381--384. \url{https://doi.org/10.1103/PhysRevLett.59.381}
+
+\bibitem{CPS08}
+S.~Caracciolo, G.~Paoletti and A.~Sportiello,
+\emph{Explicit characterization of the identity configuration in an Abelian sandpile model},
+J.\ Phys.\ A: Math.\ Theor.\ \textbf{41} (2008), no.~49, 495003. \url{https://doi.org/10.1088/1751-8113/41/49/495003}; arXiv:0809.3416.
+
+\bibitem{Cre91}
+M.~Creutz,
+\emph{Abelian sandpiles},
+Computers in Physics \textbf{5} (1991), 198--203. \url{https://doi.org/10.1063/1.168408}
+
+\bibitem{Dha90}
+D.~Dhar,
+\emph{Self-organized critical state of sandpile automaton models},
+Phys.\ Rev.\ Lett.\ \textbf{64} (1990), 1613--1616. \url{https://doi.org/10.1103/PhysRevLett.64.1613}
+
+\bibitem{DRSV95}
+D.~Dhar, P.~Ruelle, S.~Sen and D.-N.~Verma,
+\emph{Algebraic aspects of Abelian sandpile models},
+J.\ Phys.\ A: Math.\ Gen.\ \textbf{28} (1995), 805--831. \url{https://doi.org/10.1088/0305-4470/28/4/009}; arXiv:cond-mat/9408022.
+
+\bibitem{GT01}
+D.~Gilbarg and N.~S.~Trudinger,
+\emph{Elliptic Partial Differential Equations of Second Order},
+Classics in Mathematics, Springer, Berlin, 2001. \url{https://doi.org/10.1007/978-3-642-61798-0}
+
+\bibitem{Hye41}
+D.~H.~Hyers,
+\emph{On the stability of the linear functional equation},
+Proc.\ Nat.\ Acad.\ Sci.\ U.S.A.\ \textbf{27} (1941), no.~4, 222--224. \url{https://doi.org/10.1073/pnas.27.4.222}
+
+\bibitem{Kai26}
+R.~Kaiser,
+\emph{On the central square of constant height of the identity sandpile in square boxes with wired boundary conditions},
+preprint, arXiv:2612.11003v1, 7 December 2026 (cited version).
+
+\bibitem{KSH23}
+R.~Kaiser and E.~Sava-Huss,
+\emph{Scaling limit of the sandpile identity element on the Sierpi\'nski gasket},
+in: From Classical Analysis to Analysis on Fractals: A Tribute to Robert Strichartz, Volume~2, Appl.\ Numer.\ Harmon.\ Anal., Birkh\"auser, 2023; arXiv:2308.12183.
+
+\bibitem{KS43}
+E.~Kasner and F.~Supnick,
+\emph{The Apollonian packing of circles},
+Proc.\ Nat.\ Acad.\ Sci.\ U.S.A.\ \textbf{29} (1943), no.~11, 378--384. \url{https://doi.org/10.1073/pnas.29.11.378}
+
+\bibitem{LBR00}
+Y.~Le Borgne and D.~Rossin,
+\emph{Identit\'e du groupe du tas de sable sur des grilles rectangulaires},
+in: Publications du LaCIM, Universit\'e du Qu\'ebec \`a Montr\'eal, 2000. \url{https://www.labri.fr/perso/borgne/publis/Lacim.pdf}
+
+\bibitem{LBR02}
+Y.~Le Borgne and D.~Rossin,
+\emph{On the identity of the sandpile group},
+Discrete Math.\ \textbf{256} (2002), no.~3, 775--790. \url{https://doi.org/10.1016/S0012-365X(02)00347-3}
+
+\bibitem{LPS16}
+L.~Levine, W.~Pegden and C.~K.~Smart,
+\emph{Apollonian structure in the Abelian sandpile},
+Geom.\ Funct.\ Anal.\ \textbf{26} (2016), no.~1, 306--336. \url{https://doi.org/10.1007/s00039-016-0358-7}; arXiv:1208.4839.
+
+\bibitem{LPS17}
+L.~Levine, W.~Pegden and C.~K.~Smart,
+\emph{The Apollonian structure of integer superharmonic matrices},
+Ann.\ of Math.\ (2) \textbf{186} (2017), no.~1, 1--67. \url{https://doi.org/10.4007/annals.2017.186.1.1}; arXiv:1309.3267.
+
+\bibitem{LP17}
+L.~Levine and Y.~Peres,
+\emph{Laplacian growth, sandpiles, and scaling limits},
+Bull.\ Amer.\ Math.\ Soc.\ (N.S.) \textbf{54} (2017), no.~3, 355--382. \url{https://doi.org/10.1090/bull/1573}; arXiv:1611.00411.
+
+\bibitem{MD92}
+S.~N.~Majumdar and D.~Dhar,
+\emph{Equivalence between the Abelian sandpile model and the $q\to0$ limit of the Potts model},
+Physica A \textbf{185} (1992), 129--145. \url{https://doi.org/10.1016/0378-4371(92)90447-X}
+
+\bibitem{Mel22}
+A.~Melchionna,
+\emph{The sandpile identity element on an ellipse},
+Discrete Contin.\ Dyn.\ Syst.\ \textbf{42} (2022), no.~8, 3709--3732. \url{https://doi.org/10.3934/dcds.2022029}; arXiv:2007.05792.
+
+\bibitem{PS13}
+W.~Pegden and C.~K.~Smart,
+\emph{Convergence of the Abelian sandpile},
+Duke Math.\ J.\ \textbf{162} (2013), no.~4, 627--642. \url{https://doi.org/10.1215/00127094-2079677}; arXiv:1105.0111.
+
+\bibitem{BrainFramework}
+Y.~Shmalo,
+\emph{Brain Framework}, public software repository, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo,
+\emph{Math research brain: the method, with basic examples}, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo,
+\emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, preprint, 2026, Zenodo, \url{https://doi.org/10.5281/zenodo.24150837}.
+
+\bibitem{ShmOdd}
+Y.~Shmalo,
+\emph{Odd square sandpile identities from even ones by duplicating the central cross of the potential},
+preprint, 2026, Zenodo, \url{https://doi.org/10.5281/zenodo.25015523}; \url{https://github.com/yspennstate/sandpile-odd-square-identities}.
+
+\bibitem{Spo15}
+A.~Sportiello,
+\emph{The limit shape of the Abelian sandpile identity},
+talk at the workshop \emph{Limit Shapes}, ICERM, Providence, April 2015.
+
+\end{thebibliography}
+
+\section*{Notation}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}l@{\quad}p{0.60\textwidth}@{\quad}l@{}}
+\hline
+Symbol & Meaning & Defined\\
+\hline
+$L$, $\Lam_L$ & exterior side; the square $\{1,\dots,L-1\}^2$ & Section~\ref{sec:intro}\\
+$e_V$, $e_L$ & identity on $V$ and on $\Lam_L$ & Section~\ref{sec:intro}\\
+$u_V$, $u_L$ & integer potentials of $e_V$ and $e_L$ & Section~\ref{sec:intro}\\
+$U$, $f$ & limit of $L^{-2}u_L([L\,\cdot\,])$; its Laplacian & Proposition~\ref{prop:limit}\\
+$\kappa$, $\lambda$ & corner constant; $e^{1/\kappa}$ & Theorems~\ref{thm:corner}, \ref{thm:periodic}\\
+$T_n$ & number of topplings at $(1,1)$ & Theorem~\ref{thm:corner}\\
+$\Gamma$, $M(a,b,c)$ & admissible Hessians; coordinates on symmetric matrices & Section~\ref{ss:Gamma}\\
+$\mathcal B$, $z_C$, $h_C$ & periodic Apollonian packing; centre and radius of $C$ & Section~\ref{ss:Gamma}\\
+$c_*$ & largest trace of a matrix in $\Gb$ with given $(a,b)$ & \eqref{eq:cstar}\\
+$q$, $d_V$, $d_m$ & $y(y-L)$; $u_V-q$; one-ended function & Section~\ref{sec:front}\\
+$\sigma_m$, $\gamma$ & front column; front constant & Section~\ref{sec:front}\\
+$G$ & limit of $L^{-2}d_m([L\,\cdot\,])$ & Proposition~\ref{prop:gamma}\\
+$B(n,m)$ & longest run of columns of height $2$ & Section~\ref{sec:intro}\\
+$\vartheta$ & limit of $n/(m+1)$ & Theorem~\ref{thm:front}\\
+$\alpha_L(s)$, $E_L(s)$ & $u_L(s,s)/s^2$; normalized remainder on $[0,s]^2$ & Section~\ref{sec:corner}\\
+$\alpha(r)$ & $U(r,r)/r^2$ & Proposition~\ref{prop:U}\\
+$\Phi$, $g$ & projections of $U$ and $f$ onto $\sin2\theta$ & Section~\ref{sec:heights}\\
+$\varphi$, $\beta$, $W_0$ & golden ratio; profile and test function & \eqref{eq:beta}, \eqref{eq:W0}\\
+$k$, $\tau$, $k_0$, $k_1$, $p$ & parameters of the periodic test functions; $p=k\log r$ & Section~\ref{ss:cert}\\
+$\cV$ & solution of \eqref{eq:dilate} & Theorem~\ref{thm:periodic}\\
+$\mathcal D$, $F_\kappa$ & dilation operator; $\kappa xy\log\max(x,y)$ & Section~\ref{sec:periodic}\\
+\hline
+\end{tabular}
+\end{center}
+
+\end{document}
