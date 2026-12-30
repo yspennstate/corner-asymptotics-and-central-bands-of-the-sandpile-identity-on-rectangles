@@ -1,5 +1,7 @@
 # Corner asymptotics and central bands of the sandpile identity on rectangles
 
+Paper: [main.pdf](paper/main.pdf)
+
 Yitzchak Shmalo
 
 Let u_L be the integer potential of the identity element of the sandpile group of the square grid {1,...,L-1}^2 with
